@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="../titlebar.css">
+    <link rel="stylesheet" href="contact.css">
+    <script src="contact.js" defer></script>
+</head>
+<body>
+    <!-- Keep Home, Menu, and Order together on the left, with Contact on the right. -->
+    <nav class="links-bar" aria-label="Main navigation">
+        <div class="primary-links">
+            <a class="home-button" href="../index.html" aria-label="Home">
+                <svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M10 21v-7h4v7"
+                        fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </a>
+            <a href="../Menu/Menu.html">Menu</a>
+            <a href="../Order/order.html">Order</a>
+        </div>
+        <a href="../Contact/contact.html">Contact</a>
+    </nav>
+    <!-- The location options start hidden and open on hover or keyboard focus. -->
+    <main class="contact-main">
+        <div class="contact-content">
+            <!-- Keep the full contact text available to assistive technology while animating its visual copy. -->
+            <section class="contact-details" aria-label="Contact information">
+                <p class="contact-detail">
+                    <span class="visually-hidden">Phone: 000-000-0000</span>
+                    <span class="contact-detail-animation" aria-hidden="true">Phone: 000-000-0000</span>
+                </p>
+                <p class="contact-detail">
+                    <span class="visually-hidden">Email: mockuprestaurant@emailaddress.com</span>
+                    <span class="contact-detail-animation" aria-hidden="true">Email: mockuprestaurant@emailaddress.com</span>
+                </p>
+            </section>
+            <section class="location-picker" aria-label="Location selector">
+                <button
+                    class="location-trigger"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="location-options">
+                    Location
+                </button>
+                <div class="location-options" id="location-options" role="group" aria-label="Location options" hidden>
+                    <button class="location-option" type="button">Lorne Park</button>
+                    <button class="location-option" type="button">Truscott</button>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

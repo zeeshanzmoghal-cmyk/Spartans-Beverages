@@ -1,0 +1,54 @@
+/* rem == 16px, vw == 1% of viewport width, vh == 1% of viewport height */
+.welcome {
+    /* Fill and center the open viewport area beneath the navigation bar. */
+    min-height: calc(100vh - 75px); /*making the minimum height 100% of the white space, and subtracting it by the height of the navigation bar */
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background-color: white;
+    /* Show the full artwork and let it move with this section as the page scrolls. */
+    background-image: url("textures/Spartans%20Beverages%20BG.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-attachment: scroll;
+    text-align: center;
+}
+
+.welcome-title {
+    margin: 0;
+    font-size: clamp(1.5rem, 8vw, 7rem); 
+    line-height: 1.05;
+}
+
+.welcome-title span {
+    display: block;
+}
+
+.welcome-title .welcome-character {
+    /* Animate each letter independently while retaining its normal layout space. */
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(100vh);
+    /* Stagger the letters so the complete welcome animation lasts about one second. */
+    animation: welcome-character-enter 650ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+    animation-delay: calc(var(--character-index) * 12ms);
+}
+
+/* Animate each letter from below the viewport to its normal position, while fading it in. */
+@keyframes welcome-character-enter {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* If the user prefers reduced motion, disable the welcome animation and show all letters immediately. */
+@media (prefers-reduced-motion: reduce) {
+    .welcome-title .welcome-character {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+}

@@ -1,0 +1,152 @@
+.contact-main {
+    /* Provide a positioning area for the location control within the white page. */
+    min-height: calc(100vh - 75px);
+    box-sizing: border-box;
+    position: relative;
+    padding: 24px 24px 48px;
+    background-color: white;
+}
+
+.contact-content {
+    /* Keep contact details above the dropdown while its top edge stays in place. */
+    position: absolute;
+    top: calc(62.5% - 30.75px);
+    left: 50%;
+    width: 300px;
+    transform: translateX(-50%);
+}
+
+.contact-details {
+    /* Center the contact lines directly above the location control. */
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 50%;
+    width: max-content;
+    max-width: calc(100vw - 48px);
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.contact-detail {
+    margin: 0;
+    font-size: clamp(0.75rem, 4vw, 3.5rem);
+    /* Use the lightest standard weight to approximate one third of the bold welcome heading. */
+    font-weight: 200;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.contact-detail-animation .contact-detail-character {
+    /* Fade each character in sequence; the current 59-character reveal stays under one second. */
+    display: inline-block;
+    opacity: 0;
+    animation: contact-detail-fade-in 300ms ease both;
+    animation-delay: calc(var(--character-index) * 11ms);
+}
+
+.visually-hidden { /* Hide the character index for screen readers while keeping it available for CSS. */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+/* Reveal each contact character using opacity only, without vertical movement. */
+@keyframes contact-detail-fade-in {
+    to {
+        opacity: 1;
+    }
+}
+/* Disable the contact details' animation for users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+    .contact-detail-animation .contact-detail-character {
+        opacity: 1;
+        animation: none;
+    }
+}
+
+/* Place the location control in the center of the page, with a dropdown that expands downward. */
+
+.location-picker {
+    /* Keep the control one quarter of the way from center toward the lower page. */
+    width: 300px;
+    height: 75px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: white;
+    border: 2px solid black;
+    border-radius: 24px;
+}
+
+.location-picker.is-expanded {
+    /* Keep the top edge fixed so the dropdown extends downward. */
+    height: 225px;
+}
+
+.location-trigger,
+.location-option {
+    box-sizing: border-box;
+    width: 100%;
+    color: black;
+    background-color: white;
+    font-family: inherit;
+    cursor: pointer;
+    transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.location-trigger {
+    /* Keep the label compact and consistent in both dropdown states. */
+    flex: 1;
+    border: 0;
+    border-radius: 22px;
+    font-size: 1.8rem;
+}
+
+.location-picker.is-expanded .location-trigger {
+    /* Keep the expanded label 20% smaller than its 36px header height. */
+    height: 36px;
+    flex: 0 0 36px;
+    border-radius: 22px 22px 0 0;
+}
+
+/* Keep the dropdown options compact and consistent in both dropdown states. */
+.location-options {
+    flex: 1;
+    min-height: 0;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    padding: 10px 8px;
+    border-top: 2px solid black;
+}
+
+.location-options[hidden] { /* Hide the dropdown options when the control is collapsed. */
+    display: none;
+}
+
+.location-option {
+    /* Separate options with a 2px line and size text for the option row. */
+    min-height: 0;
+    border: 0;
+    border-bottom: 2px solid black;
+    border-radius: 0;
+    font-size: 2.0rem;
+}
+
+.location-option:last-child { /* Remove the bottom border from the last option to avoid a double line. */
+    border-bottom: 0;
+}
+
+.location-option:hover,
+.location-option:focus-visible {
+    /* Apply the quick inverse-color highlight only to the dropdown choices. */
+    color: white;
+    background-color: black;
+    border-bottom-color: white;
+}

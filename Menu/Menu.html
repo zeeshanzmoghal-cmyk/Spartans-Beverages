@@ -5,9 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Menu</title>
     <link rel="stylesheet" href="../titlebar.css">
+    <link rel="stylesheet" href="Menu.css">
+    <script src="Menu.js" defer></script>
 </head>
 <body>
-    <!-- Keep Home, Menu, and Order together on the left, with Contact on the right. -->
+    <!-- Main navigation: keep Home, Menu, and Order left, with Contact on the right. -->
     <nav class="links-bar" aria-label="Main navigation">
         <div class="primary-links">
             <a class="home-button" href="../index.html" aria-label="Home">
@@ -22,5 +24,39 @@
         </div>
         <a href="../Contact/contact.html">Contact</a>
     </nav>
+    <!-- Menu content area: center the search field and item panel in the white space. -->
+    <main class="menu-main">
+        <div class="menu-content">
+            <!-- Search component: provide an icon, editable field, and animated prompt. -->
+            <div class="menu-search" role="search">
+                <label class="menu-search-icon" for="drink-search" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle cx="10.8" cy="10.8" r="6.3" fill="none" stroke="currentColor" stroke-width="2" />
+                        <path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" />
+                    </svg>
+                </label>
+                <input
+                    id="drink-search"
+                    class="menu-search-input"
+                    type="search"
+                    aria-label="Find Drink"
+                    placeholder=" ">
+                <span class="menu-search-prompt" aria-hidden="true">Find Drink</span>
+            </div>
+            <!-- Menu panel: contain the placeholder buttons and their separators. -->
+            <section class="menu-panel" aria-label="Menu items">
+                <!-- Scrollable list: show five rows at a time while retaining all six. -->
+                <div class="menu-items">
+                    <button class="menu-item" type="button">Placeholder 1</button>
+                    <button class="menu-item" type="button">Placeholder 2</button>
+                    <button class="menu-item" type="button">Placeholder 3</button>
+                    <button class="menu-item" type="button">Placeholder 4</button>
+                    <button class="menu-item" type="button">Placeholder 5</button>
+                    <button class="menu-item" type="button">Placeholder 6</button>
+                </div>
+            </section>
+        </div>
+    </main>
 </body>
 </html>

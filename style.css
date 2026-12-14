@@ -5,6 +5,8 @@
     box-sizing: border-box;
     display: grid;
     place-items: center;
+    /* Contain the entrance animation so translated letters do not expand page scrolling. */
+    overflow: hidden;
     padding: 24px;
     background-color: white;
     /* Show the full artwork and let it move with this section as the page scrolls. */

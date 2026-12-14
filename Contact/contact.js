@@ -1,26 +1,37 @@
 const locationPicker = document.querySelector(".location-picker");
 const contactDetails = document.querySelector(".contact-details");
 
-// Wrap the visible contact text so CSS can fade each character in sequentially.
+// Build animated character spans while keeping the original accessible text separate.
+const animateContactLine = (line, text, startingCharacterIndex = 0) => {
+    let characterIndex = startingCharacterIndex;
+    const characters = Array.from(text);
+    const characterSpans = characters.map((character) => {
+        // Store a per-character index that CSS uses to stagger the fade-in.
+        const characterSpan = document.createElement("span");
+        characterSpan.className = "contact-detail-character";
+        characterSpan.style.setProperty("--character-index", characterIndex);
+        characterSpan.textContent = character === " " ? "\u00a0" : character;
+        characterIndex += 1;
+
+        return characterSpan;
+    });
+
+    // Replace the visual line; its screen-reader copy remains unchanged.
+    line.replaceChildren(...characterSpans);
+
+    return characterIndex;
+};
+
 if (contactDetails) {
-    let characterIndex = 0;
+    let nextCharacterIndex = 0;
 
-    // Share one counter so the email reveal follows the phone in reading order.
+    // Share the character sequence across all lines to animate them in reading order.
     contactDetails.querySelectorAll(".contact-detail-animation").forEach((line) => {
-        const characters = Array.from(line.textContent);
-        const characterSpans = characters.map((character) => {
-            // Give each letter its own stagger index for the CSS fade timing.
-            const characterSpan = document.createElement("span");
-            characterSpan.className = "contact-detail-character";
-            characterSpan.style.setProperty("--character-index", characterIndex);
-            characterSpan.textContent = character === " " ? "\u00a0" : character;
-            characterIndex += 1;
-
-            return characterSpan;
-        });
-
-        // Replace the visual text only; the screen-reader copy remains untouched.
-        line.replaceChildren(...characterSpans);
+        nextCharacterIndex = animateContactLine(
+            line,
+            line.textContent,
+            nextCharacterIndex
+        );
     });
 }
 
@@ -28,6 +39,8 @@ if (contactDetails) {
 if (locationPicker) {
     const locationTrigger = locationPicker.querySelector(".location-trigger");
     const locationOptions = locationPicker.querySelector(".location-options");
+    const addressLine = contactDetails?.querySelector(".contact-address .contact-detail-animation");
+    const accessibleAddress = contactDetails?.querySelector(".contact-address .visually-hidden");
 
     if (locationTrigger && locationOptions) {
         // Keep styling, visibility, and the accessible expanded state in sync.
@@ -63,6 +76,22 @@ if (locationPicker) {
             if (!focusRemainsInPicker && !pointerRemainsOverPicker) {
                 setDropdownOpen(false);
             }
+        });
+
+        // Update the address and collapse the list as soon as a location is selected.
+        locationOptions.querySelectorAll(".location-option").forEach((option) => {
+            option.addEventListener("click", () => {
+                const selectedAddress = option.dataset.address;
+
+                if (addressLine && accessibleAddress && selectedAddress) {
+                    accessibleAddress.textContent = selectedAddress;
+                    animateContactLine(addressLine, selectedAddress);
+                }
+
+                // Return keyboard focus to the visible trigger before hiding the options.
+                locationTrigger.focus({ preventScroll: true });
+                setDropdownOpen(false);
+            });
         });
     }
 }

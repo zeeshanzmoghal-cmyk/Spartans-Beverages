@@ -26,9 +26,10 @@ function getExpectedRelativeHref(currentPage, destination) {
 
 function getSeconds(duration) {
     const value = Number.parseFloat(duration);
-    return duration.endsWith("ms") ? value / 1000 : value;
+    return duration.endsWith("ms") ? value / 1000 : value; // Assume seconds if no unit is specified.
 }
 
+// Check that each page links to every other page and that the links work.
 test.describe("Shared navigation", () => {
     for (const currentPage of pages) {
         test(`${currentPage.name} page links to every site page`, async ({ page }) => {
@@ -104,6 +105,162 @@ test("home page loads its background image and keeps the welcome animation under
     expect(reducedMotionStyle).toEqual({ animationName: "none", opacity: "1" });
 });
 
+test("welcome animation stays inside the page without creating temporary scrolling", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto("/index.html", { waitUntil: "domcontentloaded" });
+
+    const pageBounds = await page.evaluate(() => ({
+        viewportHeight: window.innerHeight,
+        documentHeight: document.documentElement.scrollHeight
+    }));
+
+    expect(pageBounds.documentHeight).toBeLessThanOrEqual(pageBounds.viewportHeight);
+});
+
+test("menu panel preserves the content area's ratio and scrolls six placeholder rows", async ({ page }) => {
+    const viewports = [
+        { width: 320, height: 640 },
+        { width: 618, height: 696 },
+        { width: 1280, height: 720 }
+    ];
+
+    for (const viewport of viewports) {
+        await page.setViewportSize(viewport);
+        await page.goto("/Menu/Menu.html");
+
+        const menuLayout = await page.evaluate(() => {
+            const panel = document.querySelector(".menu-panel").getBoundingClientRect();
+            const search = document.querySelector(".menu-search").getBoundingClientRect();
+            const contentArea = document.querySelector(".menu-main").getBoundingClientRect();
+            const list = document.querySelector(".menu-items");
+            const listHeight = list.getBoundingClientRect().height;
+            const panelCornerRadius = getComputedStyle(
+                document.querySelector(".menu-panel")
+            ).borderBottomLeftRadius.split(" ").map((radius) => Number.parseFloat(radius));
+            const rows = [...document.querySelectorAll(".menu-item")].map((row) => ({
+                label: row.getAttribute("aria-label") || row.textContent.trim(),
+                height: row.getBoundingClientRect().height,
+                textFits: row.scrollWidth <= row.clientWidth,
+                borderLeftWidth: getComputedStyle(row).borderLeftWidth,
+                dividerWidth: getComputedStyle(row).borderBottomWidth
+            }));
+
+            return {
+                panelWidth: panel.width,
+                panelHeight: panel.height,
+                panelTop: panel.top,
+                searchWidth: search.width,
+                searchHeight: search.height,
+                searchBottom: search.bottom,
+                contentWidth: contentArea.width,
+                contentHeight: contentArea.height,
+                listHeight,
+                scrollHeight: list.scrollHeight,
+                panelCornerRadius,
+                rows
+            };
+        });
+
+        expect(menuLayout.panelWidth).toBeCloseTo(menuLayout.contentWidth / 2, 0);
+        expect(menuLayout.panelHeight).toBeCloseTo(menuLayout.contentHeight / 2, 0);
+        expect(menuLayout.searchWidth).toBe(menuLayout.panelWidth);
+        expect(menuLayout.searchHeight).toBeCloseTo(menuLayout.rows[0].height, 0);
+        expect(menuLayout.searchBottom).toBe(menuLayout.panelTop);
+        expect(menuLayout.rows.map((row) => row.label)).toEqual([
+            "Placeholder 1",
+            "Placeholder 2",
+            "Placeholder 3",
+            "Placeholder 4",
+            "Placeholder 5",
+            "Placeholder 6"
+        ]);
+        expect(menuLayout.rows[0].height).toBeCloseTo(menuLayout.listHeight / 5, 0);
+        expect(menuLayout.rows.every((row) => row.textFits)).toBe(true);
+        expect(menuLayout.panelCornerRadius).toHaveLength(2);
+        expect(menuLayout.panelCornerRadius.every((radius) => radius > 0)).toBe(true);
+        expect(menuLayout.panelCornerRadius[0]).not.toBe(menuLayout.panelCornerRadius[1]);
+        expect(menuLayout.rows[0].borderLeftWidth).toBe("0px");
+        expect(menuLayout.rows[0].dividerWidth).toBe("2px");
+        expect(menuLayout.scrollHeight).toBeGreaterThan(menuLayout.listHeight);
+
+        const lastRow = page.getByRole("button", { name: "Placeholder 6" });
+        await lastRow.scrollIntoViewIfNeeded();
+        await expect(lastRow).toBeVisible();
+        await expect(page.locator(".menu-items")).not.toHaveJSProperty("scrollTop", 0);
+
+        const firstRow = page.getByRole("button", { name: "Placeholder 1" });
+        await firstRow.hover();
+        await expect(firstRow).toHaveCSS("color", "rgb(255, 255, 255)");
+        await expect(firstRow).toHaveCSS("background-color", "rgb(0, 0, 0)");
+    }
+});
+
+test("menu search field shows its prompt and uses the specified highlight color", async ({ page }) => {
+    await page.goto("/Menu/Menu.html");
+
+    const search = page.getByRole("searchbox", { name: "Find Drink" });
+    const prompt = page.locator(".menu-search-prompt");
+    const searchContainer = page.locator(".menu-search");
+    await expect(prompt).toContainText("Find");
+    await expect(prompt).toContainText("Drink");
+    await expect(search).toHaveAttribute("placeholder", " ");
+
+    await search.focus();
+    await expect(search).toHaveCSS("color", "rgb(228, 174, 160)");
+    await expect(search).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(searchContainer).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(searchContainer).toHaveCSS("border-top-color", "rgb(0, 0, 0)");
+    await expect(searchContainer).toHaveCSS("outline-width", "3px");
+    await expect(searchContainer).toHaveCSS("outline-color", "rgb(0, 0, 0)");
+    await expect(page.locator(".menu-search-icon")).toHaveCSS("color", "rgb(228, 174, 160)");
+    await expect(prompt).toHaveCSS("opacity", "0");
+
+    await search.fill("Latte");
+    await search.blur();
+    await expect(prompt).toHaveCSS("opacity", "0");
+});
+
+test("menu prompt and placeholder text fade in sequentially within 750ms and respect reduced motion", async ({ page }) => {
+    await page.goto("/Menu/Menu.html");
+
+    const characterAnimation = await page.locator(
+        ".menu-search-prompt-character, .menu-item-character"
+    ).evaluateAll((characters) => {
+        const lastCharacter = getComputedStyle(characters[characters.length - 1]);
+
+        return {
+            characterCount: characters.length,
+            delays: characters.map((character) => getComputedStyle(character).animationDelay),
+            lastDelay: lastCharacter.animationDelay,
+            duration: lastCharacter.animationDuration,
+            animationName: lastCharacter.animationName
+        };
+    });
+
+    expect(characterAnimation.characterCount).toBe(88);
+    expect(characterAnimation.animationName).toBe("menu-item-character-fade-in");
+
+    // Verify that character delays progress down the rows and keep the total under 750ms.
+    const delaysInSeconds = characterAnimation.delays.map(getSeconds);
+    expect(delaysInSeconds[0]).toBe(0);
+    expect(delaysInSeconds).toEqual([...delaysInSeconds].sort((first, second) => first - second));
+    expect(getSeconds(characterAnimation.lastDelay) + getSeconds(characterAnimation.duration))
+        .toBeLessThanOrEqual(0.75);
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+
+    const reducedMotionStyle = await page.locator(
+        ".menu-search-prompt-character, .menu-item-character"
+    ).first().evaluate((element) => ({
+        animationName: getComputedStyle(element).animationName,
+        opacity: getComputedStyle(element).opacity
+    }));
+
+    expect(reducedMotionStyle).toEqual({ animationName: "none", opacity: "1" });
+});
+
+// Check that the contact page's location dropdown works with hover and keyboard focus.
 test("Contact dropdown opens on hover and closes when the pointer leaves", async ({ page }) => {
     await page.goto("/Contact/contact.html");
 
@@ -125,6 +282,7 @@ test("Contact dropdown opens on hover and closes when the pointer leaves", async
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
 });
 
+// Check that the contact page's location dropdown works with hover and keyboard focus.
 test("Contact dropdown opens for keyboard focus and closes when focus leaves", async ({ page }) => {
     await page.goto("/Contact/contact.html");
 
@@ -140,13 +298,85 @@ test("Contact dropdown opens for keyboard focus and closes when focus leaves", a
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
 });
 
+// Check that the contact page's location dropdown updates the address and closes when a location is chosen.
+test("choosing a location updates the address and closes the dropdown", async ({ page }) => {
+    await page.goto("/Contact/contact.html");
+
+    const trigger = page.getByRole("button", { name: "Location" });
+    const address = page.locator(".contact-address .visually-hidden");
+    const choices = [
+        { name: "Lorne Park", address: "Address: 1324 Lorne Park rd" },
+        { name: "Truscott", address: "Coming Soon" }
+    ];
+
+    for (const choice of choices) {
+        await trigger.hover();
+        await expect(trigger).toHaveAttribute("aria-expanded", "true");
+
+        await page.getByRole("button", { name: choice.name }).click();
+
+        await expect(address).toHaveText(choice.address);
+        await expect(trigger).toHaveAttribute("aria-expanded", "false");
+        await expect(page.getByRole("button", { name: choice.name })).toBeHidden();
+        await expect(trigger).toBeFocused();
+    }
+
+    await expect(page.locator(".contact-address .contact-detail-animation"))
+        .toHaveText("Coming Soon");
+});
+
+test("Contact dropdown and text fit within short desktop viewports", async ({ page }) => {
+    const viewports = [
+        { width: 1024, height: 600 },
+        { width: 1280, height: 390 }
+    ];
+
+    for (const viewport of viewports) {
+        await page.setViewportSize(viewport);
+        await page.goto("/Contact/contact.html");
+        await page.getByRole("button", { name: "Location" }).focus();
+
+        const layout = await page.evaluate(() => {
+            const picker = document.querySelector(".location-picker").getBoundingClientRect();
+            const details = document.querySelector(".contact-details").getBoundingClientRect();
+            const sidePadding = Number.parseFloat(
+                getComputedStyle(document.querySelector(".contact-main")).paddingLeft
+            );
+
+            return {
+                viewportHeight: window.innerHeight,
+                documentHeight: document.documentElement.scrollHeight,
+                pickerLeft: picker.left,
+                pickerRight: picker.right,
+                pickerTop: picker.top,
+                pickerBottom: picker.bottom,
+                detailsLeft: details.left,
+                detailsRight: details.right,
+                detailsBottom: details.bottom,
+                sidePadding
+            };
+        });
+
+        expect(layout.documentHeight).toBeLessThanOrEqual(layout.viewportHeight);
+        expect(layout.pickerBottom).toBeLessThanOrEqual(layout.viewportHeight);
+        expect(layout.pickerLeft).toBeGreaterThanOrEqual(layout.sidePadding);
+        expect(layout.pickerRight).toBeLessThanOrEqual(viewport.width - layout.sidePadding);
+        expect(layout.detailsLeft).toBeGreaterThanOrEqual(layout.sidePadding);
+        expect(layout.detailsRight).toBeLessThanOrEqual(viewport.width - layout.sidePadding);
+        expect(layout.detailsBottom).toBeLessThanOrEqual(
+            layout.pickerTop - 12
+        );
+    }
+});
+
 test("Contact text fades in sequentially within one second and respects reduced motion", async ({ page }) => {
     await page.goto("/Contact/contact.html");
 
     const accessibleLines = await page.locator(".visually-hidden").allTextContents();
     expect(accessibleLines).toEqual([
         "Phone: 000-000-0000",
-        "Email: mockuprestaurant@emailaddress.com"
+        "Email: mockuprestaurant@emailaddress.com",
+        "Address: 1324 Lorne Park rd"
     ]);
 
     const animationTiming = await page.locator(".contact-detail-character").evaluateAll((characters) => {

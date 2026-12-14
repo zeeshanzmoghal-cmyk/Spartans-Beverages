@@ -1,18 +1,26 @@
 .contact-main {
     /* Provide a positioning area for the location control within the white page. */
+    --contact-inline-padding: clamp(10px, 3vw, 48px);
+    --location-expanded-height: clamp(110px, calc(25vh + 52.5px), 225px);
     min-height: calc(100vh - 75px);
     box-sizing: border-box;
     position: relative;
-    padding: 24px 24px 48px;
+    padding: 24px var(--contact-inline-padding) 48px;
     background-color: white;
 }
 
 .contact-content {
-    /* Keep contact details above the dropdown while its top edge stays in place. */
+    /* Keep the selector within the viewport while preserving its normal placement. */
     position: absolute;
-    top: calc(62.5% - 30.75px);
+    top: min(
+        calc(62.5% - 30.75px),
+        calc(100% - var(--location-expanded-height))
+    );
     left: 50%;
-    width: 300px;
+    width: min(
+        300px,
+        calc(100vw - var(--contact-inline-padding) - var(--contact-inline-padding))
+    );
     transform: translateX(-50%);
 }
 
@@ -22,7 +30,8 @@
     bottom: calc(100% + 12px);
     left: 50%;
     width: max-content;
-    max-width: calc(100vw - 48px);
+    max-width: calc(100vw - var(--contact-inline-padding) - var(--contact-inline-padding));
+    box-sizing: border-box;
     transform: translateX(-50%);
     text-align: center;
 }
@@ -37,11 +46,11 @@
 }
 
 .contact-detail-animation .contact-detail-character {
-    /* Fade each character in sequence; the current 59-character reveal stays under one second. */
+    /* Fade all three lines in sequence; the 86-character reveal stays under one second. */
     display: inline-block;
     opacity: 0;
     animation: contact-detail-fade-in 300ms ease both;
-    animation-delay: calc(var(--character-index) * 11ms);
+    animation-delay: calc(var(--character-index) * 7ms);
 }
 
 .visually-hidden { /* Hide the character index for screen readers while keeping it available for CSS. */
@@ -73,7 +82,7 @@
 
 .location-picker {
     /* Keep the control one quarter of the way from center toward the lower page. */
-    width: 300px;
+    width: 100%;
     height: 75px;
     box-sizing: border-box;
     display: flex;
@@ -85,8 +94,8 @@
 }
 
 .location-picker.is-expanded {
-    /* Keep the top edge fixed so the dropdown extends downward. */
-    height: 225px;
+    /* Reduce the expanded height on short viewports while keeping the top edge fixed. */
+    height: var(--location-expanded-height);
 }
 
 .location-trigger,
@@ -123,6 +132,7 @@
     display: grid;
     grid-template-rows: repeat(2, minmax(0, 1fr));
     padding: 10px 8px;
+    overflow-y: auto;
     border-top: 2px solid black;
 }
 
@@ -149,4 +159,15 @@
     color: white;
     background-color: black;
     border-bottom-color: white;
+}
+
+/* Preserve room for the contact details and options in short laptop windows. */
+@media (max-height: 500px) {
+    .contact-detail {
+        font-size: clamp(1rem, 3.5vh, 1.5rem);
+    }
+
+    .location-option {
+        font-size: clamp(1rem, 4vh, 1.5rem);
+    }
 }

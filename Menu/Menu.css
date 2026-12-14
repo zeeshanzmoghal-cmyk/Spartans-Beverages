@@ -1,0 +1,208 @@
+/* Keep the menu content area the same size as the space below the title bar. */
+.menu-main {
+    min-height: calc(100vh - 75px);
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    background-color: white;
+}
+
+.menu-content {
+    /* Stack the search field flush above the menu panel as one centered component. */
+    width: 50vw;
+}
+
+.menu-search {
+    /* Match one menu row's height and join the search field to the panel below. */
+    height: calc(10vh - 8.3px);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background-color: white;
+    border: 2px solid black;
+    border-bottom: 0;
+    border-radius: 20% 20% 0% 0% / 10% 10% 0% 0%;
+    color: black;
+    font-size: clamp(1rem, min(6.5vw, calc(8vh - 6.32px)), 3.5rem);
+    transition: color 120ms ease;
+}
+
+.menu-search-icon {
+    /* Keep the icon before the input and size it to the search text. */
+    flex: 0 0 1em;
+    width: 1em;
+    height: 1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 8px 0 12px;
+    cursor: text;
+}
+
+.menu-search-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Make the search input fill the remaining space and match the prompt's text style. */
+.menu-search-input {
+    /* Keep typed text the same size and color as the animated prompt. */
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 0 8px 0 0;
+    color: inherit;
+    background-color: inherit;
+    border: 0;
+    outline: none;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: 1;
+    caret-color: currentColor;
+    transition: color 120ms ease;
+}
+
+/* Hide the placeholder text when the input is empty, but keep the prompt visible. */
+.menu-search-input::placeholder {
+    color: transparent;
+    opacity: 1;
+}
+
+/* Change the search text and icon color on hover or focus-within, but keep the white field and black outline. */
+.menu-search:hover,
+.menu-search:focus-within {
+    /* Change the search text and icon only; keep the white field and black outline. */
+    color: #e4aea0;
+}
+
+/* Add a separate keyboard-focus cue without changing the search background. */
+.menu-search:focus-within {
+    /* Add a separate keyboard-focus cue without changing the search background. */
+    outline: 3px solid black;
+    outline-offset: 3px;
+}
+
+.menu-search-prompt {
+    /* Position the animated prompt after the icon, above the empty input. */
+    position: absolute;
+    left: calc(12px + 1em + 8px);
+    top: 50%;
+    display: flex;
+    transform: translateY(-50%);
+    color: inherit;
+    pointer-events: none;
+    transition: opacity 120ms ease;
+}
+
+.menu-search-input:focus + .menu-search-prompt,
+.menu-search-input:not(:placeholder-shown) + .menu-search-prompt {
+    opacity: 0;
+}
+
+.menu-search-prompt-character {
+    /* Continue the same 5ms character sequence used by the menu item labels. */
+    display: inline-block;
+    opacity: 0;
+    animation: menu-item-character-fade-in 300ms ease both;
+    animation-delay: calc(var(--character-index) * 5ms);
+}
+
+.menu-panel {
+    /* Scale both dimensions by half to preserve the white area's aspect ratio. */
+    width: 50vw;
+    height: calc((100vh - 75px) / 2);
+    box-sizing: border-box;
+    overflow: hidden;
+    background-color: white;
+    border: 2px solid black;
+    border-radius: 0% 0% 10% 10% / 0% 0% 20% 20%; /* Use a rounded rectangle with a 2:1 -> vertical:horizontal aspect ratio. */
+}
+
+.menu-items {
+    /* Make all six rows scrollable while keeping five row-heights visible. */
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    padding: 0 12px;
+    overflow-y: auto;
+}
+
+.menu-item {
+    /* Each row takes one fifth of the panel and uses only a separator line. */
+    flex: 0 0 20%;
+    box-sizing: border-box;
+    min-height: 0;
+    width: 100%;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    background-color: white;
+    border: 0;
+    border-bottom: 2px solid black;
+    font-family: inherit;
+    font-size: clamp(1rem, min(6.5vw, calc(8vh - 6.32px)), 3.5rem);
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+@media (max-width: 400px) {
+    .menu-item,
+    .menu-search {
+        /* Fit the long placeholder labels inside the narrower panel. */
+        padding: 0;
+        font-size: clamp(0.75rem, 6.5vw, 1.2rem);
+    }
+
+    .menu-search-icon {
+        margin-left: 8px;
+    }
+
+    .menu-search-prompt {
+        left: calc(8px + 1em + 8px); /* em == 1rem here, so the prompt is still flush with the icon. */
+    }
+}
+
+/* Remove the bottom border from the last menu item to avoid a double border with the panel. */
+.menu-item:last-child {
+    border-bottom: 0;
+}
+
+.menu-item:hover,
+.menu-item:focus-visible {
+    /* Use the project's quick inverse-color highlight on each placeholder row. */
+    color: white;
+    background-color: black;
+    border-bottom-color: white;
+}
+
+.menu-item-character {
+    /* Fade each letter after the prompt; all 88 characters finish within 750ms. */
+    display: inline-block;
+    opacity: 0;
+    animation: menu-item-character-fade-in 300ms ease both;
+    animation-delay: calc(var(--character-index) * 5ms);
+}
+
+/* Fade in each character of the menu item label in sequence. */
+@keyframes menu-item-character-fade-in {
+    to {
+        opacity: 1;
+    }
+}
+/* Disable the fade-in animation for users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+    .menu-item-character,
+    .menu-search-prompt-character {
+        opacity: 1;
+        animation: none;
+    }
+}

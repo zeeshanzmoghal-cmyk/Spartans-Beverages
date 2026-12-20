@@ -2,9 +2,148 @@
 .menu-main {
     min-height: calc(100vh - 75px);
     box-sizing: border-box;
+    position: relative;
     display: grid;
     place-items: center;
     background-color: white;
+}
+
+.menu-main::after {
+    /* Fade a gray layer over the white menu area without covering the exit hint. */
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 700ms ease;
+}
+
+/* Dim the menu area and disable pointer events when the menu is restoring or dimmed. */
+.menu-main.is-dimmed::after {
+    opacity: 1;
+    pointer-events: auto;
+    cursor: not-allowed;
+}
+
+/* Keep the menu area dimmed while the menu is restoring, but allow pointer events. */
+.menu-main.is-restoring::after {
+    opacity: 0;
+    pointer-events: auto;
+    cursor: not-allowed;
+}
+
+.menu-details-window {
+    /* Keep a clear white panel 50px inside the edges of the menu area. */
+    position: absolute;
+    z-index: 3;
+    inset: 25px 50px 50px;
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    background-color: white;
+    border: 2px solid black;
+    border-radius: 25px;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.98);
+    pointer-events: none;
+    transition: opacity 700ms ease, transform 700ms ease, visibility 0s linear 700ms;
+}
+
+/* Show the details window when the menu is dimmed or restoring. */
+.menu-main.is-dimmed .menu-details-window,
+.menu-main.is-restoring .menu-details-window {
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+/* Fade in the details window when the menu is dimmed, but keep it hidden while restoring. */
+.menu-main.is-dimmed .menu-details-window {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+/* Disable the fade-in animation for users who prefer reduced motion. */
+.menu-main.is-restoring .menu-details-window {
+    opacity: 0;
+    transform: scale(0.98);
+}
+
+.menu-window-close {
+    /* Match the site's pill-button colors and quick inverse highlight. */
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    color: black;
+    background-color: #e4aea0;
+    border: 2px solid black;
+    border-radius: 9999px;
+    font: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+/* Use the project's quick inverse-color highlight on hover or keyboard focus. */
+.menu-window-close:hover,
+.menu-window-close:focus-visible {
+    color: #e4aea0;
+    background-color: black;
+    border-color: #e4aea0;
+}
+
+/* Keep the placeholder text centered and sized to match the menu item labels. */
+.menu-window-placeholder {
+    margin: 0;
+    font-size: clamp(1rem, 3vw, 2rem); /* vw == 1% of the viewport width, so the placeholder text scales with the menu area. */
+    text-align: center;
+}
+
+.menu-exit-hint {
+    /* Keep the white escape hint 45px above the bottom of the menu area. */
+    position: absolute;
+    z-index: 4;
+    bottom: 30px;
+    left: 50%;
+    margin: 0;
+    color: white;
+    font-family: inherit;
+    font-size: clamp(0.9rem, 1.4vw, 1.2rem);
+    transform: translateX(-50%);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 700ms ease, visibility 0s linear 700ms;
+}
+
+/* Show the exit hint when the menu is dimmed or restoring. */
+.menu-main.is-dimmed .menu-exit-hint,
+.menu-main.is-restoring .menu-exit-hint {
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+/* Fade in the exit hint when the menu is dimmed, but keep it hidden while restoring. */
+.menu-main.is-dimmed .menu-exit-hint {
+    opacity: 1;
+}
+
+/* Disable the fade-in animation for users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+    .menu-main::after,
+    .menu-details-window,
+    .menu-exit-hint {
+        transition-duration: 0s;
+        transition-delay: 0s;
+    }
 }
 
 .menu-content {
@@ -41,6 +180,7 @@
     cursor: text;
 }
 
+/* Make the search icon fill the 1em square and scale with the text size. */
 .menu-search-icon svg {
     width: 100%;
     height: 100%;

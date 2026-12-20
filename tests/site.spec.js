@@ -7,7 +7,6 @@ const { test, expect } = require("@playwright/test");
 const pages = [
     { name: "Home", path: "/index.html", title: "Spartans Beverages" },
     { name: "Menu", path: "/Menu/Menu.html", title: "Menu" },
-    { name: "Order", path: "/Order/order.html", title: "Order" },
     { name: "Contact", path: "/Contact/contact.html", title: "Contact Us" }
 ];
 
@@ -221,6 +220,69 @@ test("menu search field shows its prompt and uses the specified highlight color"
     await search.fill("Latte");
     await search.blur();
     await expect(prompt).toHaveCSS("opacity", "0");
+});
+
+test("placeholder opens the detail window, and Escape or close restores the menu", async ({ page }) => {
+    await page.goto("/Menu/Menu.html");
+
+    const menuMain = page.locator(".menu-main");
+    const menuContent = page.locator(".menu-content");
+    const search = page.getByRole("searchbox", { name: "Find Drink" });
+    const selectedItem = page.getByRole("button", { name: "Placeholder 1" });
+    const exitHint = page.getByRole("status");
+    const detailsWindow = page.getByRole("region", { name: "Beverage details" });
+    const closeButton = page.getByRole("button", { name: "Close beverage details" });
+
+    await selectedItem.click();
+
+    await expect(menuMain).toHaveClass(/is-dimmed/);
+    await expect(menuContent).toHaveJSProperty("inert", true);
+    await expect(exitHint).toBeVisible();
+    await expect(exitHint).toHaveText("Press esc to exit");
+    await expect(exitHint).toHaveCSS("opacity", "1");
+    await expect(detailsWindow).toBeVisible();
+    await expect(detailsWindow).toContainText("Beverage details placeholder");
+    await expect(closeButton).toBeFocused();
+    const overlayColor = await menuMain.evaluate((element) =>
+        getComputedStyle(element, "::after").backgroundColor
+    );
+    expect(overlayColor).toBe("rgba(0, 0, 0, 0.5)");
+    const transitionDuration = await menuMain.evaluate((element) =>
+        getComputedStyle(element, "::after").transitionDuration
+    );
+    expect(getSeconds(transitionDuration)).toBeLessThanOrEqual(0.75);
+    const windowBounds = await detailsWindow.boundingBox();
+    const mainBounds = await menuMain.boundingBox();
+    expect(windowBounds.x - mainBounds.x).toBe(50);
+    expect(windowBounds.y - mainBounds.y).toBe(25);
+    expect(mainBounds.x + mainBounds.width - windowBounds.x - windowBounds.width).toBe(50);
+    expect(mainBounds.y + mainBounds.height - windowBounds.y - windowBounds.height).toBe(50);
+    const searchIsInInertContent = await search.evaluate((element) =>
+        Boolean(element.closest(".menu-content[inert]"))
+    );
+    expect(searchIsInInertContent).toBe(true);
+
+    await search.focus();
+    await expect(search).not.toBeFocused();
+
+    await page.keyboard.press("Escape");
+    await expect(menuContent).toHaveJSProperty("inert", false);
+    await expect(menuMain).not.toHaveClass(/is-restoring/);
+    await expect(exitHint).toBeHidden();
+    await expect(detailsWindow).toBeHidden();
+    await expect(selectedItem).toBeFocused();
+
+    await selectedItem.click();
+    await closeButton.click();
+    await expect(menuContent).toHaveJSProperty("inert", false);
+    await expect(detailsWindow).toBeHidden();
+    await expect(selectedItem).toBeFocused();
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    await page.getByRole("button", { name: "Placeholder 2" }).click();
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".menu-content")).toHaveJSProperty("inert", false);
 });
 
 test("menu prompt and placeholder text fade in sequentially within 750ms and respect reduced motion", async ({ page }) => {

@@ -1,0 +1,5815 @@
+{
+  "description": "Starbucks beverage nutrition data converted from the CSV source.",
+  "sourceFile": "starbucks.csv",
+  "sortOrder": "Beverage name, category, and preparation",
+  "beverages": [
+    {
+      "category": "Smoothies",
+      "name": "Banana Chocolate Smoothie",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 300,
+        "fatGrams": {
+          "total": 5,
+          "trans": 2.5,
+          "saturated": 0.1
+        },
+        "sodiumMg": 15,
+        "totalCarbohydratesGrams": 160,
+        "cholesterolMg": 53,
+        "dietaryFiberGrams": 7,
+        "sugarsGrams": 34,
+        "proteinGrams": 20,
+        "vitaminA": 8,
+        "vitaminC": 15,
+        "calcium": 20,
+        "iron": 20,
+        "caffeineMg": 15
+      }
+    },
+    {
+      "category": "Smoothies",
+      "name": "Banana Chocolate Smoothie",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 280,
+        "fatGrams": {
+          "total": 2.5,
+          "trans": 1.5,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 150,
+        "cholesterolMg": 53,
+        "dietaryFiberGrams": 7,
+        "sugarsGrams": 34,
+        "proteinGrams": 20,
+        "vitaminA": 10,
+        "vitaminC": 15,
+        "calcium": 20,
+        "iron": 0,
+        "caffeineMg": null
+      }
+    },
+    {
+      "category": "Smoothies",
+      "name": "Banana Chocolate Smoothie",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 290,
+        "fatGrams": {
+          "total": 4.5,
+          "trans": 1.5,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 150,
+        "cholesterolMg": 51,
+        "dietaryFiberGrams": 7,
+        "sugarsGrams": 31,
+        "proteinGrams": 19,
+        "vitaminA": 6,
+        "vitaminC": 15,
+        "calcium": 20,
+        "iron": 20,
+        "caffeineMg": 15
+      }
+    },
+    {
+      "category": "Coffee",
+      "name": "Brewed Coffee",
+      "preparation": "Grande",
+      "nutrition": {
+        "calories": 5,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 10,
+        "cholesterolMg": 0,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 0,
+        "proteinGrams": 1,
+        "vitaminA": 0,
+        "vitaminC": 0,
+        "calcium": 0,
+        "iron": 0,
+        "caffeineMg": 330
+      }
+    },
+    {
+      "category": "Coffee",
+      "name": "Brewed Coffee",
+      "preparation": "Short",
+      "nutrition": {
+        "calories": 3,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 5,
+        "cholesterolMg": 0,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 0,
+        "proteinGrams": 0.3,
+        "vitaminA": 0,
+        "vitaminC": 0,
+        "calcium": 0,
+        "iron": 0,
+        "caffeineMg": 175
+      }
+    },
+    {
+      "category": "Coffee",
+      "name": "Brewed Coffee",
+      "preparation": "Tall",
+      "nutrition": {
+        "calories": 4,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 10,
+        "cholesterolMg": 0,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 0,
+        "proteinGrams": 0.5,
+        "vitaminA": 0,
+        "vitaminC": 0,
+        "calcium": 0,
+        "iron": 0,
+        "caffeineMg": 260
+      }
+    },
+    {
+      "category": "Coffee",
+      "name": "Brewed Coffee",
+      "preparation": "Venti",
+      "nutrition": {
+        "calories": 5,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 10,
+        "cholesterolMg": 0,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 0,
+        "proteinGrams": 1,
+        "vitaminA": 0,
+        "vitaminC": 0,
+        "calcium": 2,
+        "iron": 0,
+        "caffeineMg": 410
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Americano",
+      "preparation": "Grande",
+      "nutrition": {
+        "calories": 15,
+        "fatGrams": {
+          "total": 0,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 15,
+        "cholesterolMg": 3,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 0,
+        "proteinGrams": 1,
+        "vitaminA": 0,
+        "vitaminC": 0,
+        "calcium": 2,
+        "iron": 0,
+        "caffeineMg": 225
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Americano",
+      "preparation": "Short",
+      "nutrition": {
+        "calories": 5,
+        "fatGrams": {
+          "total": 0,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 5,
+        "cholesterolMg": 1,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 0,
+        "proteinGrams": 0.4,
+        "vitaminA": 0,
+        "vitaminC": 0,
+        "calcium": 0,
+        "iron": 0,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Americano",
+      "preparation": "Tall",
+      "nutrition": {
+        "calories": 10,
+        "fatGrams": {
+          "total": 0,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 10,
+        "cholesterolMg": 2,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 0,
+        "proteinGrams": 1,
+        "vitaminA": 0,
+        "vitaminC": 0,
+        "calcium": 2,
+        "iron": 0,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Americano",
+      "preparation": "Venti",
+      "nutrition": {
+        "calories": 25,
+        "fatGrams": {
+          "total": 0,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 15,
+        "cholesterolMg": 4,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 0,
+        "proteinGrams": 1,
+        "vitaminA": 0,
+        "vitaminC": 0,
+        "calcium": 2,
+        "iron": 0,
+        "caffeineMg": 300
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Latte",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 100,
+        "fatGrams": {
+          "total": 3.5,
+          "trans": 2,
+          "saturated": 0.1
+        },
+        "sodiumMg": 15,
+        "totalCarbohydratesGrams": 85,
+        "cholesterolMg": 10,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 9,
+        "proteinGrams": 6,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 0,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Latte",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 150,
+        "fatGrams": {
+          "total": 6,
+          "trans": 3,
+          "saturated": 0.2
+        },
+        "sodiumMg": 25,
+        "totalCarbohydratesGrams": 135,
+        "cholesterolMg": 15,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 14,
+        "proteinGrams": 10,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 30,
+        "iron": 0,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Latte",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 190,
+        "fatGrams": {
+          "total": 7,
+          "trans": 3.5,
+          "saturated": 0.2
+        },
+        "sodiumMg": 30,
+        "totalCarbohydratesGrams": 170,
+        "cholesterolMg": 19,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 17,
+        "proteinGrams": 12,
+        "vitaminA": 20,
+        "vitaminC": 2,
+        "calcium": 40,
+        "iron": 0,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Latte",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 240,
+        "fatGrams": {
+          "total": 9,
+          "trans": 4.5,
+          "saturated": 0.3
+        },
+        "sodiumMg": 35,
+        "totalCarbohydratesGrams": 220,
+        "cholesterolMg": 24,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 22,
+        "proteinGrams": 16,
+        "vitaminA": 25,
+        "vitaminC": 2,
+        "calcium": 50,
+        "iron": 0,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Latte",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 130,
+        "fatGrams": {
+          "total": 0.3,
+          "trans": 0.2,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 150,
+        "cholesterolMg": 19,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 18,
+        "proteinGrams": 13,
+        "vitaminA": 20,
+        "vitaminC": 0,
+        "calcium": 40,
+        "iron": 0,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Latte",
+      "preparation": "Short Nonfat Milk",
+      "nutrition": {
+        "calories": 70,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 75,
+        "cholesterolMg": 10,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 9,
+        "proteinGrams": 6,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 0,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Latte",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 70,
+        "fatGrams": {
+          "total": 2.5,
+          "trans": 0.4,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 65,
+        "cholesterolMg": 6,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 4,
+        "proteinGrams": 5,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 8,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Latte",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 110,
+        "fatGrams": {
+          "total": 4.5,
+          "trans": 0.5,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 105,
+        "cholesterolMg": 10,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 6,
+        "proteinGrams": 8,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 30,
+        "iron": 15,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Latte",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 150,
+        "fatGrams": {
+          "total": 5,
+          "trans": 0.5,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 130,
+        "cholesterolMg": 13,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 8,
+        "proteinGrams": 10,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 40,
+        "iron": 15,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Latte",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 190,
+        "fatGrams": {
+          "total": 7,
+          "trans": 1,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 170,
+        "cholesterolMg": 16,
+        "dietaryFiberGrams": 2,
+        "sugarsGrams": 11,
+        "proteinGrams": 13,
+        "vitaminA": 20,
+        "vitaminC": 0,
+        "calcium": 50,
+        "iron": 25,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Latte",
+      "preparation": "Tall Nonfat Milk",
+      "nutrition": {
+        "calories": 100,
+        "fatGrams": {
+          "total": 0.2,
+          "trans": 0.2,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 120,
+        "cholesterolMg": 15,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 14,
+        "proteinGrams": 10,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 30,
+        "iron": 0,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Latte",
+      "preparation": "Venti Nonfat Milk",
+      "nutrition": {
+        "calories": 170,
+        "fatGrams": {
+          "total": 0.4,
+          "trans": 0.3,
+          "saturated": 0
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 190,
+        "cholesterolMg": 25,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 23,
+        "proteinGrams": 16,
+        "vitaminA": 30,
+        "vitaminC": 0,
+        "calcium": 50,
+        "iron": 0,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Mocha (Without Whipped Cream)",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 130,
+        "fatGrams": {
+          "total": 4,
+          "trans": 2,
+          "saturated": 0.1
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 70,
+        "cholesterolMg": 21,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 17,
+        "proteinGrams": 6,
+        "vitaminA": 8,
+        "vitaminC": 0,
+        "calcium": 15,
+        "iron": 10,
+        "caffeineMg": 85
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Mocha (Without Whipped Cream)",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 200,
+        "fatGrams": {
+          "total": 6,
+          "trans": 3.5,
+          "saturated": 0.1
+        },
+        "sodiumMg": 20,
+        "totalCarbohydratesGrams": 115,
+        "cholesterolMg": 32,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 26,
+        "proteinGrams": 10,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 25,
+        "iron": 20,
+        "caffeineMg": 95
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Mocha (Without Whipped Cream)",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 260,
+        "fatGrams": {
+          "total": 8,
+          "trans": 4.5,
+          "saturated": 0.2
+        },
+        "sodiumMg": 25,
+        "totalCarbohydratesGrams": 140,
+        "cholesterolMg": 42,
+        "dietaryFiberGrams": 2,
+        "sugarsGrams": 34,
+        "proteinGrams": 13,
+        "vitaminA": 15,
+        "vitaminC": 2,
+        "calcium": 35,
+        "iron": 25,
+        "caffeineMg": 175
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Mocha (Without Whipped Cream)",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 340,
+        "fatGrams": {
+          "total": 11,
+          "trans": 6,
+          "saturated": 0.2
+        },
+        "sodiumMg": 30,
+        "totalCarbohydratesGrams": 180,
+        "cholesterolMg": 53,
+        "dietaryFiberGrams": 2,
+        "sugarsGrams": 43,
+        "proteinGrams": 17,
+        "vitaminA": 20,
+        "vitaminC": 2,
+        "calcium": 45,
+        "iron": 30,
+        "caffeineMg": 180
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Mocha (Without Whipped Cream)",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 220,
+        "fatGrams": {
+          "total": 2.5,
+          "trans": 1.5,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 125,
+        "cholesterolMg": 43,
+        "dietaryFiberGrams": 2,
+        "sugarsGrams": 34,
+        "proteinGrams": 13,
+        "vitaminA": 20,
+        "vitaminC": 0,
+        "calcium": 35,
+        "iron": 25,
+        "caffeineMg": 175
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Mocha (Without Whipped Cream)",
+      "preparation": "Short Nonfat Milk",
+      "nutrition": {
+        "calories": 110,
+        "fatGrams": {
+          "total": 1.5,
+          "trans": 1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 60,
+        "cholesterolMg": 21,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 17,
+        "proteinGrams": 7,
+        "vitaminA": 8,
+        "vitaminC": 0,
+        "calcium": 15,
+        "iron": 10,
+        "caffeineMg": 85
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Mocha (Without Whipped Cream)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 110,
+        "fatGrams": {
+          "total": 3.5,
+          "trans": 1,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 55,
+        "cholesterolMg": 19,
+        "dietaryFiberGrams": 2,
+        "sugarsGrams": 13,
+        "proteinGrams": 6,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 15,
+        "iron": 20,
+        "caffeineMg": 85
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Mocha (Without Whipped Cream)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 180,
+        "fatGrams": {
+          "total": 5,
+          "trans": 1.5,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 85,
+        "cholesterolMg": 28,
+        "dietaryFiberGrams": 2,
+        "sugarsGrams": 20,
+        "proteinGrams": 9,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 25,
+        "iron": 30,
+        "caffeineMg": 95
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Mocha (Without Whipped Cream)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 230,
+        "fatGrams": {
+          "total": 7,
+          "trans": 2,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 105,
+        "cholesterolMg": 37,
+        "dietaryFiberGrams": 3,
+        "sugarsGrams": 26,
+        "proteinGrams": 11,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 35,
+        "iron": 40,
+        "caffeineMg": 175
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Mocha (Without Whipped Cream)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 290,
+        "fatGrams": {
+          "total": 9,
+          "trans": 2.5,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 140,
+        "cholesterolMg": 47,
+        "dietaryFiberGrams": 4,
+        "sugarsGrams": 33,
+        "proteinGrams": 14,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 45,
+        "iron": 50,
+        "caffeineMg": 180
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Mocha (Without Whipped Cream)",
+      "preparation": "Tall Nonfat Milk",
+      "nutrition": {
+        "calories": 170,
+        "fatGrams": {
+          "total": 2,
+          "trans": 1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 100,
+        "cholesterolMg": 32,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 27,
+        "proteinGrams": 10,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 25,
+        "iron": 20,
+        "caffeineMg": 95
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Caffè Mocha (Without Whipped Cream)",
+      "preparation": "Venti Nonfat Milk",
+      "nutrition": {
+        "calories": 280,
+        "fatGrams": {
+          "total": 3,
+          "trans": 2,
+          "saturated": 0
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 160,
+        "cholesterolMg": 54,
+        "dietaryFiberGrams": 2,
+        "sugarsGrams": 44,
+        "proteinGrams": 17,
+        "vitaminA": 25,
+        "vitaminC": 0,
+        "calcium": 45,
+        "iron": 30,
+        "caffeineMg": 180
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Cappuccino",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 80,
+        "fatGrams": {
+          "total": 3,
+          "trans": 1.5,
+          "saturated": 0.1
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 70,
+        "cholesterolMg": 8,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 7,
+        "proteinGrams": 5,
+        "vitaminA": 8,
+        "vitaminC": 0,
+        "calcium": 15,
+        "iron": 0,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Cappuccino",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 90,
+        "fatGrams": {
+          "total": 3.5,
+          "trans": 1.5,
+          "saturated": 0.1
+        },
+        "sodiumMg": 15,
+        "totalCarbohydratesGrams": 80,
+        "cholesterolMg": 9,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 8,
+        "proteinGrams": 6,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 0,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Cappuccino",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 120,
+        "fatGrams": {
+          "total": 4,
+          "trans": 2,
+          "saturated": 0.1
+        },
+        "sodiumMg": 15,
+        "totalCarbohydratesGrams": 100,
+        "cholesterolMg": 12,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 10,
+        "proteinGrams": 8,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 25,
+        "iron": 0,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Cappuccino",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 150,
+        "fatGrams": {
+          "total": 6,
+          "trans": 3,
+          "saturated": 0.2
+        },
+        "sodiumMg": 25,
+        "totalCarbohydratesGrams": 135,
+        "cholesterolMg": 16,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 14,
+        "proteinGrams": 10,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 30,
+        "iron": 0,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Cappuccino",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 80,
+        "fatGrams": {
+          "total": 0.2,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 90,
+        "cholesterolMg": 12,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 10,
+        "proteinGrams": 8,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 25,
+        "iron": 0,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Cappuccino",
+      "preparation": "Short Nonfat Milk",
+      "nutrition": {
+        "calories": 50,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 60,
+        "cholesterolMg": 8,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 7,
+        "proteinGrams": 5,
+        "vitaminA": 8,
+        "vitaminC": 0,
+        "calcium": 15,
+        "iron": 0,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Cappuccino",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 50,
+        "fatGrams": {
+          "total": 1.5,
+          "trans": 0.2,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 40,
+        "cholesterolMg": 4,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 3,
+        "proteinGrams": 3,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 6,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Cappuccino",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 70,
+        "fatGrams": {
+          "total": 3,
+          "trans": 0.4,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 65,
+        "cholesterolMg": 7,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 4,
+        "proteinGrams": 5,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 8,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Cappuccino",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 100,
+        "fatGrams": {
+          "total": 3.5,
+          "trans": 0.4,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 80,
+        "cholesterolMg": 9,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 5,
+        "proteinGrams": 7,
+        "vitaminA": 8,
+        "vitaminC": 0,
+        "calcium": 25,
+        "iron": 10,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Cappuccino",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 120,
+        "fatGrams": {
+          "total": 4.5,
+          "trans": 0.5,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 110,
+        "cholesterolMg": 11,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 7,
+        "proteinGrams": 9,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 35,
+        "iron": 15,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Cappuccino",
+      "preparation": "Tall Nonfat Milk",
+      "nutrition": {
+        "calories": 60,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 70,
+        "cholesterolMg": 9,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 8,
+        "proteinGrams": 6,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 0,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Cappuccino",
+      "preparation": "Venti Nonfat Milk",
+      "nutrition": {
+        "calories": 110,
+        "fatGrams": {
+          "total": 0.2,
+          "trans": 0.2,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 120,
+        "cholesterolMg": 16,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 14,
+        "proteinGrams": 10,
+        "vitaminA": 20,
+        "vitaminC": 0,
+        "calcium": 30,
+        "iron": 0,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Frappuccino® Light Blended Coffee",
+      "name": "Caramel",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 150,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 200,
+        "cholesterolMg": 33,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 32,
+        "proteinGrams": 3,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 0,
+        "caffeineMg": 90
+      }
+    },
+    {
+      "category": "Frappuccino® Light Blended Coffee",
+      "name": "Caramel",
+      "preparation": "Tall Nonfat Milk",
+      "nutrition": {
+        "calories": 100,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 140,
+        "cholesterolMg": 23,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 23,
+        "proteinGrams": 3,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 8,
+        "iron": 0,
+        "caffeineMg": 65
+      }
+    },
+    {
+      "category": "Frappuccino® Light Blended Coffee",
+      "name": "Caramel",
+      "preparation": "Venti Nonfat Milk",
+      "nutrition": {
+        "calories": 200,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 270,
+        "cholesterolMg": 44,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 43,
+        "proteinGrams": 5,
+        "vitaminA": 8,
+        "vitaminC": 0,
+        "calcium": 15,
+        "iron": 2,
+        "caffeineMg": 120
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Caramel (Without Whipped Cream)",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 280,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 220,
+        "cholesterolMg": 60,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 59,
+        "proteinGrams": 4,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 0,
+        "caffeineMg": 100
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Caramel (Without Whipped Cream)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 180,
+        "fatGrams": {
+          "total": 1.5,
+          "trans": 0.2,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 150,
+        "cholesterolMg": 40,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 39,
+        "proteinGrams": 2,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 4,
+        "caffeineMg": 70
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Caramel (Without Whipped Cream)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 260,
+        "fatGrams": {
+          "total": 1.5,
+          "trans": 0.2,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 220,
+        "cholesterolMg": 58,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 56,
+        "proteinGrams": 3,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 6,
+        "caffeineMg": 100
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Caramel (Without Whipped Cream)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 340,
+        "fatGrams": {
+          "total": 2.5,
+          "trans": 0.3,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 290,
+        "cholesterolMg": 75,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 73,
+        "proteinGrams": 5,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 8,
+        "caffeineMg": 130
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Caramel (Without Whipped Cream)",
+      "preparation": "Tall Nonfat Milk",
+      "nutrition": {
+        "calories": 180,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 160,
+        "cholesterolMg": 42,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 41,
+        "proteinGrams": 3,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 0,
+        "caffeineMg": 70
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Caramel (Without Whipped Cream)",
+      "preparation": "Venti Nonfat Milk",
+      "nutrition": {
+        "calories": 330,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 290,
+        "cholesterolMg": 78,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 77,
+        "proteinGrams": 5,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 15,
+        "iron": 2,
+        "caffeineMg": 130
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Caramel (Without Whipped Cream)",
+      "preparation": "Whole Milk",
+      "nutrition": {
+        "calories": 200,
+        "fatGrams": {
+          "total": 2.5,
+          "trans": 1.5,
+          "saturated": 0.1
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 160,
+        "cholesterolMg": 42,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 41,
+        "proteinGrams": 3,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 8,
+        "iron": 0,
+        "caffeineMg": 70
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Caramel (Without Whipped Cream)",
+      "preparation": "Whole Milk",
+      "nutrition": {
+        "calories": 280,
+        "fatGrams": {
+          "total": 3.5,
+          "trans": 2,
+          "saturated": 0.1
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 220,
+        "cholesterolMg": 60,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 59,
+        "proteinGrams": 3,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 0,
+        "caffeineMg": 100
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Caramel (Without Whipped Cream)",
+      "preparation": "Whole Milk",
+      "nutrition": {
+        "calories": 370,
+        "fatGrams": {
+          "total": 5,
+          "trans": 3,
+          "saturated": 0.1
+        },
+        "sodiumMg": 15,
+        "totalCarbohydratesGrams": 300,
+        "cholesterolMg": 78,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 77,
+        "proteinGrams": 5,
+        "vitaminA": 8,
+        "vitaminC": 0,
+        "calcium": 15,
+        "iron": 2,
+        "caffeineMg": 130
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Caramel Apple Spice (Without Whipped Cream)",
+      "preparation": "Grande",
+      "nutrition": {
+        "calories": 280,
+        "fatGrams": {
+          "total": 0,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 20,
+        "cholesterolMg": 70,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 65,
+        "proteinGrams": 0,
+        "vitaminA": 0,
+        "vitaminC": 0,
+        "calcium": 0,
+        "iron": 0,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Caramel Apple Spice (Without Whipped Cream)",
+      "preparation": "Short",
+      "nutrition": {
+        "calories": 140,
+        "fatGrams": {
+          "total": 0,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 10,
+        "cholesterolMg": 35,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 33,
+        "proteinGrams": 0,
+        "vitaminA": 0,
+        "vitaminC": 0,
+        "calcium": 0,
+        "iron": 0,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Caramel Apple Spice (Without Whipped Cream)",
+      "preparation": "Tall",
+      "nutrition": {
+        "calories": 210,
+        "fatGrams": {
+          "total": 0,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 15,
+        "cholesterolMg": 53,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 49,
+        "proteinGrams": 0,
+        "vitaminA": 0,
+        "vitaminC": 0,
+        "calcium": 0,
+        "iron": 0,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Caramel Apple Spice (Without Whipped Cream)",
+      "preparation": "Venti",
+      "nutrition": {
+        "calories": 360,
+        "fatGrams": {
+          "total": 0,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 25,
+        "cholesterolMg": 89,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 83,
+        "proteinGrams": 0,
+        "vitaminA": 0,
+        "vitaminC": 0,
+        "calcium": 0,
+        "iron": 0,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Caramel Macchiato",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 120,
+        "fatGrams": {
+          "total": 4,
+          "trans": 2,
+          "saturated": 0.1
+        },
+        "sodiumMg": 15,
+        "totalCarbohydratesGrams": 80,
+        "cholesterolMg": 16,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 15,
+        "proteinGrams": 5,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 15,
+        "iron": 0,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Caramel Macchiato",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 180,
+        "fatGrams": {
+          "total": 5,
+          "trans": 3,
+          "saturated": 0.1
+        },
+        "sodiumMg": 20,
+        "totalCarbohydratesGrams": 115,
+        "cholesterolMg": 25,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 23,
+        "proteinGrams": 8,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 25,
+        "iron": 0,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Caramel Macchiato",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 240,
+        "fatGrams": {
+          "total": 7,
+          "trans": 3.5,
+          "saturated": 0.2
+        },
+        "sodiumMg": 25,
+        "totalCarbohydratesGrams": 150,
+        "cholesterolMg": 34,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 32,
+        "proteinGrams": 10,
+        "vitaminA": 15,
+        "vitaminC": 2,
+        "calcium": 30,
+        "iron": 0,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Caramel Macchiato",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 300,
+        "fatGrams": {
+          "total": 8,
+          "trans": 4.5,
+          "saturated": 0.2
+        },
+        "sodiumMg": 35,
+        "totalCarbohydratesGrams": 180,
+        "cholesterolMg": 43,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 40,
+        "proteinGrams": 13,
+        "vitaminA": 20,
+        "vitaminC": 2,
+        "calcium": 40,
+        "iron": 0,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Caramel Macchiato",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 190,
+        "fatGrams": {
+          "total": 1,
+          "trans": 1,
+          "saturated": 0
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 130,
+        "cholesterolMg": 35,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 32,
+        "proteinGrams": 11,
+        "vitaminA": 20,
+        "vitaminC": 0,
+        "calcium": 35,
+        "iron": 0,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Caramel Macchiato",
+      "preparation": "Short Nonfat Milk",
+      "nutrition": {
+        "calories": 100,
+        "fatGrams": {
+          "total": 1,
+          "trans": 0.5,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 70,
+        "cholesterolMg": 17,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 15,
+        "proteinGrams": 6,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 15,
+        "iron": 0,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Caramel Macchiato",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 100,
+        "fatGrams": {
+          "total": 3,
+          "trans": 1,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 60,
+        "cholesterolMg": 14,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 11,
+        "proteinGrams": 4,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 15,
+        "iron": 8,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Caramel Macchiato",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 150,
+        "fatGrams": {
+          "total": 4.5,
+          "trans": 1,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 90,
+        "cholesterolMg": 21,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 17,
+        "proteinGrams": 7,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 25,
+        "iron": 10,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Caramel Macchiato",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 200,
+        "fatGrams": {
+          "total": 5,
+          "trans": 1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 115,
+        "cholesterolMg": 29,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 24,
+        "proteinGrams": 9,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 35,
+        "iron": 15,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Caramel Macchiato",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 250,
+        "fatGrams": {
+          "total": 7,
+          "trans": 1.5,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 140,
+        "cholesterolMg": 36,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 31,
+        "proteinGrams": 11,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 40,
+        "iron": 20,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Caramel Macchiato",
+      "preparation": "Tall Nonfat Milk",
+      "nutrition": {
+        "calories": 140,
+        "fatGrams": {
+          "total": 1,
+          "trans": 0.5,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 105,
+        "cholesterolMg": 25,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 24,
+        "proteinGrams": 8,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 25,
+        "iron": 0,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Caramel Macchiato",
+      "preparation": "Venti Nonfat Milk",
+      "nutrition": {
+        "calories": 240,
+        "fatGrams": {
+          "total": 1,
+          "trans": 1,
+          "saturated": 0
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 170,
+        "cholesterolMg": 43,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 41,
+        "proteinGrams": 13,
+        "vitaminA": 25,
+        "vitaminC": 0,
+        "calcium": 40,
+        "iron": 0,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Coffee",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 220,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 210,
+        "cholesterolMg": 51,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 50,
+        "proteinGrams": 4,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 4,
+        "caffeineMg": 70
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Coffee",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 160,
+        "fatGrams": {
+          "total": 1.5,
+          "trans": 0.2,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 150,
+        "cholesterolMg": 35,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 34,
+        "proteinGrams": 2,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 0,
+        "caffeineMg": 70
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Coffee",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 220,
+        "fatGrams": {
+          "total": 1.5,
+          "trans": 0.2,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 210,
+        "cholesterolMg": 49,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 47,
+        "proteinGrams": 3,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 0,
+        "caffeineMg": 95
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Coffee",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 310,
+        "fatGrams": {
+          "total": 2.5,
+          "trans": 0.3,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 300,
+        "cholesterolMg": 68,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 66,
+        "proteinGrams": 5,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 2,
+        "caffeineMg": 130
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Coffee",
+      "preparation": "Tall Nonfat Milk",
+      "nutrition": {
+        "calories": 160,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 160,
+        "cholesterolMg": 36,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 36,
+        "proteinGrams": 3,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 10,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Coffee",
+      "preparation": "Venti Nonfat Milk",
+      "nutrition": {
+        "calories": 310,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 300,
+        "cholesterolMg": 70,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 69,
+        "proteinGrams": 6,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 6,
+        "caffeineMg": 95
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Coffee",
+      "preparation": "Whole Milk",
+      "nutrition": {
+        "calories": 180,
+        "fatGrams": {
+          "total": 2.5,
+          "trans": 1.5,
+          "saturated": 0.1
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 160,
+        "cholesterolMg": 36,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 36,
+        "proteinGrams": 3,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 8,
+        "iron": 0,
+        "caffeineMg": 70
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Coffee",
+      "preparation": "Whole Milk",
+      "nutrition": {
+        "calories": 240,
+        "fatGrams": {
+          "total": 3,
+          "trans": 2,
+          "saturated": 0.1
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 220,
+        "cholesterolMg": 50,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 50,
+        "proteinGrams": 3,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 0,
+        "caffeineMg": 95
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Coffee",
+      "preparation": "Whole Milk",
+      "nutrition": {
+        "calories": 350,
+        "fatGrams": {
+          "total": 5,
+          "trans": 3,
+          "saturated": 0.2
+        },
+        "sodiumMg": 15,
+        "totalCarbohydratesGrams": 300,
+        "cholesterolMg": 70,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 69,
+        "proteinGrams": 5,
+        "vitaminA": 8,
+        "vitaminC": 0,
+        "calcium": 15,
+        "iron": 2,
+        "caffeineMg": 130
+      }
+    },
+    {
+      "category": "Frappuccino® Light Blended Coffee",
+      "name": "Coffee",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 120,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 210,
+        "cholesterolMg": 26,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 26,
+        "proteinGrams": 3,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 0,
+        "caffeineMg": 95
+      }
+    },
+    {
+      "category": "Frappuccino® Light Blended Coffee",
+      "name": "Coffee",
+      "preparation": "Tall Nonfat Milk",
+      "nutrition": {
+        "calories": 90,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 160,
+        "cholesterolMg": 20,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 19,
+        "proteinGrams": 3,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 0,
+        "caffeineMg": 70
+      }
+    },
+    {
+      "category": "Frappuccino® Light Blended Coffee",
+      "name": "Coffee",
+      "preparation": "Venti Nonfat Milk",
+      "nutrition": {
+        "calories": 160,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 270,
+        "cholesterolMg": 34,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 33,
+        "proteinGrams": 5,
+        "vitaminA": 8,
+        "vitaminC": 0,
+        "calcium": 15,
+        "iron": 2,
+        "caffeineMg": 120
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Espresso",
+      "preparation": "Doppio",
+      "nutrition": {
+        "calories": 10,
+        "fatGrams": {
+          "total": 0,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 1,
+        "cholesterolMg": 2,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 0,
+        "proteinGrams": 1,
+        "vitaminA": 0,
+        "vitaminC": 0,
+        "calcium": 0,
+        "iron": 0,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Espresso",
+      "preparation": "Solo",
+      "nutrition": {
+        "calories": 5,
+        "fatGrams": {
+          "total": 0,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 0,
+        "cholesterolMg": 1,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 0,
+        "proteinGrams": 0.4,
+        "vitaminA": 0,
+        "vitaminC": 0,
+        "calcium": 0,
+        "iron": 0,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Hot Chocolate (Without Whipped Cream)",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 150,
+        "fatGrams": {
+          "total": 4.5,
+          "trans": 2.5,
+          "saturated": 0.1
+        },
+        "sodiumMg": 15,
+        "totalCarbohydratesGrams": 80,
+        "cholesterolMg": 26,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 22,
+        "proteinGrams": 7,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 10,
+        "caffeineMg": 10
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Hot Chocolate (Without Whipped Cream)",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 230,
+        "fatGrams": {
+          "total": 7,
+          "trans": 3.5,
+          "saturated": 0.2
+        },
+        "sodiumMg": 20,
+        "totalCarbohydratesGrams": 120,
+        "cholesterolMg": 37,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 32,
+        "proteinGrams": 10,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 30,
+        "iron": 20,
+        "caffeineMg": 20
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Hot Chocolate (Without Whipped Cream)",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 290,
+        "fatGrams": {
+          "total": 9,
+          "trans": 5,
+          "saturated": 0.2
+        },
+        "sodiumMg": 25,
+        "totalCarbohydratesGrams": 160,
+        "cholesterolMg": 47,
+        "dietaryFiberGrams": 2,
+        "sugarsGrams": 41,
+        "proteinGrams": 14,
+        "vitaminA": 20,
+        "vitaminC": 2,
+        "calcium": 40,
+        "iron": 25,
+        "caffeineMg": 25
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Hot Chocolate (Without Whipped Cream)",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 380,
+        "fatGrams": {
+          "total": 11,
+          "trans": 6,
+          "saturated": 0.3
+        },
+        "sodiumMg": 35,
+        "totalCarbohydratesGrams": 200,
+        "cholesterolMg": 63,
+        "dietaryFiberGrams": 2,
+        "sugarsGrams": 54,
+        "proteinGrams": 17,
+        "vitaminA": 25,
+        "vitaminC": 2,
+        "calcium": 50,
+        "iron": 30,
+        "caffeineMg": 30
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Hot Chocolate (Without Whipped Cream)",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 240,
+        "fatGrams": {
+          "total": 2.5,
+          "trans": 1.5,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 140,
+        "cholesterolMg": 48,
+        "dietaryFiberGrams": 2,
+        "sugarsGrams": 41,
+        "proteinGrams": 14,
+        "vitaminA": 20,
+        "vitaminC": 0,
+        "calcium": 40,
+        "iron": 25,
+        "caffeineMg": 25
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Hot Chocolate (Without Whipped Cream)",
+      "preparation": "Short Nonfat Milk",
+      "nutrition": {
+        "calories": 130,
+        "fatGrams": {
+          "total": 1.5,
+          "trans": 1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 70,
+        "cholesterolMg": 26,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 23,
+        "proteinGrams": 7,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 10,
+        "caffeineMg": 10
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Hot Chocolate (Without Whipped Cream)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 130,
+        "fatGrams": {
+          "total": 3.5,
+          "trans": 1,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 60,
+        "cholesterolMg": 23,
+        "dietaryFiberGrams": 2,
+        "sugarsGrams": 18,
+        "proteinGrams": 6,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 20,
+        "caffeineMg": 10
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Hot Chocolate (Without Whipped Cream)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 200,
+        "fatGrams": {
+          "total": 6,
+          "trans": 1.5,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 95,
+        "cholesterolMg": 32,
+        "dietaryFiberGrams": 2,
+        "sugarsGrams": 25,
+        "proteinGrams": 9,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 30,
+        "iron": 30,
+        "caffeineMg": 20
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Hot Chocolate (Without Whipped Cream)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 250,
+        "fatGrams": {
+          "total": 7,
+          "trans": 2,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 125,
+        "cholesterolMg": 41,
+        "dietaryFiberGrams": 3,
+        "sugarsGrams": 32,
+        "proteinGrams": 12,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 40,
+        "iron": 40,
+        "caffeineMg": 25
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Hot Chocolate (Without Whipped Cream)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 330,
+        "fatGrams": {
+          "total": 9,
+          "trans": 2.5,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 160,
+        "cholesterolMg": 55,
+        "dietaryFiberGrams": 4,
+        "sugarsGrams": 44,
+        "proteinGrams": 15,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 50,
+        "iron": 50,
+        "caffeineMg": 30
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Hot Chocolate (Without Whipped Cream)",
+      "preparation": "Tall Nonfat Milk",
+      "nutrition": {
+        "calories": 190,
+        "fatGrams": {
+          "total": 2,
+          "trans": 1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 110,
+        "cholesterolMg": 37,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 32,
+        "proteinGrams": 11,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 30,
+        "iron": 20,
+        "caffeineMg": 20
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "Hot Chocolate (Without Whipped Cream)",
+      "preparation": "Venti Nonfat Milk",
+      "nutrition": {
+        "calories": 320,
+        "fatGrams": {
+          "total": 3,
+          "trans": 2,
+          "saturated": 0
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 180,
+        "cholesterolMg": 63,
+        "dietaryFiberGrams": 2,
+        "sugarsGrams": 55,
+        "proteinGrams": 18,
+        "vitaminA": 25,
+        "vitaminC": 0,
+        "calcium": 50,
+        "iron": 30,
+        "caffeineMg": 30
+      }
+    },
+    {
+      "category": "Shaken Iced Beverages",
+      "name": "Iced Brewed Coffee (With Classic Syrup)",
+      "preparation": "Grande",
+      "nutrition": {
+        "calories": 90,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 5,
+        "cholesterolMg": 21,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 21,
+        "proteinGrams": 0.3,
+        "vitaminA": 0,
+        "vitaminC": 0,
+        "calcium": 0,
+        "iron": 0,
+        "caffeineMg": 165
+      }
+    },
+    {
+      "category": "Shaken Iced Beverages",
+      "name": "Iced Brewed Coffee (With Classic Syrup)",
+      "preparation": "Tall",
+      "nutrition": {
+        "calories": 60,
+        "fatGrams": {
+          "total": 0,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 4,
+        "cholesterolMg": 15,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 15,
+        "proteinGrams": 0.2,
+        "vitaminA": 0,
+        "vitaminC": 0,
+        "calcium": 0,
+        "iron": 0,
+        "caffeineMg": 120
+      }
+    },
+    {
+      "category": "Shaken Iced Beverages",
+      "name": "Iced Brewed Coffee (With Classic Syrup)",
+      "preparation": "Venti",
+      "nutrition": {
+        "calories": 130,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 5,
+        "cholesterolMg": 31,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 31,
+        "proteinGrams": 0.4,
+        "vitaminA": 0,
+        "vitaminC": 0,
+        "calcium": 0,
+        "iron": 0,
+        "caffeineMg": 235
+      }
+    },
+    {
+      "category": "Shaken Iced Beverages",
+      "name": "Iced Brewed Coffee (With Milk & Classic Syrup)",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 90,
+        "fatGrams": {
+          "total": 1,
+          "trans": 0.5,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 25,
+        "cholesterolMg": 18,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 18,
+        "proteinGrams": 2,
+        "vitaminA": 2,
+        "vitaminC": 0,
+        "calcium": 6,
+        "iron": 0,
+        "caffeineMg": null
+      }
+    },
+    {
+      "category": "Shaken Iced Beverages",
+      "name": "Iced Brewed Coffee (With Milk & Classic Syrup)",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 120,
+        "fatGrams": {
+          "total": 1.5,
+          "trans": 0.5,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 35,
+        "cholesterolMg": 24,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 24,
+        "proteinGrams": 2,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 8,
+        "iron": 0,
+        "caffeineMg": 125
+      }
+    },
+    {
+      "category": "Shaken Iced Beverages",
+      "name": "Iced Brewed Coffee (With Milk & Classic Syrup)",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 180,
+        "fatGrams": {
+          "total": 2,
+          "trans": 1,
+          "saturated": 0.1
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 55,
+        "cholesterolMg": 36,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 36,
+        "proteinGrams": 4,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 0,
+        "caffeineMg": 170
+      }
+    },
+    {
+      "category": "Shaken Iced Beverages",
+      "name": "Iced Brewed Coffee (With Milk & Classic Syrup)",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 110,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 30,
+        "cholesterolMg": 24,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 24,
+        "proteinGrams": 2,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 8,
+        "iron": 2,
+        "caffeineMg": 90
+      }
+    },
+    {
+      "category": "Shaken Iced Beverages",
+      "name": "Iced Brewed Coffee (With Milk & Classic Syrup)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 80,
+        "fatGrams": {
+          "total": 1,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 20,
+        "cholesterolMg": 17,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 17,
+        "proteinGrams": 2,
+        "vitaminA": 2,
+        "vitaminC": 0,
+        "calcium": 6,
+        "iron": 0,
+        "caffeineMg": 90
+      }
+    },
+    {
+      "category": "Shaken Iced Beverages",
+      "name": "Iced Brewed Coffee (With Milk & Classic Syrup)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 110,
+        "fatGrams": {
+          "total": 1,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 30,
+        "cholesterolMg": 23,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 22,
+        "proteinGrams": 2,
+        "vitaminA": 2,
+        "vitaminC": 0,
+        "calcium": 8,
+        "iron": 0,
+        "caffeineMg": 125
+      }
+    },
+    {
+      "category": "Shaken Iced Beverages",
+      "name": "Iced Brewed Coffee (With Milk & Classic Syrup)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 170,
+        "fatGrams": {
+          "total": 1.5,
+          "trans": 0.2,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 45,
+        "cholesterolMg": 34,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 33,
+        "proteinGrams": 3,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 0,
+        "caffeineMg": 170
+      }
+    },
+    {
+      "category": "Shaken Iced Beverages",
+      "name": "Iced Brewed Coffee (With Milk & Classic Syrup)",
+      "preparation": "Tall Nonfat Milk",
+      "nutrition": {
+        "calories": 80,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 25,
+        "cholesterolMg": 18,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 18,
+        "proteinGrams": 2,
+        "vitaminA": 2,
+        "vitaminC": 0,
+        "calcium": 6,
+        "iron": 0,
+        "caffeineMg": 90
+      }
+    },
+    {
+      "category": "Shaken Iced Beverages",
+      "name": "Iced Brewed Coffee (With Milk & Classic Syrup)",
+      "preparation": "Venti Nonfat Milk",
+      "nutrition": {
+        "calories": 160,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 50,
+        "cholesterolMg": 36,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 36,
+        "proteinGrams": 4,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 4,
+        "caffeineMg": 125
+      }
+    },
+    {
+      "category": "Frappuccino® Light Blended Coffee",
+      "name": "Java Chip",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 220,
+        "fatGrams": {
+          "total": 4,
+          "trans": 3,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 240,
+        "cholesterolMg": 43,
+        "dietaryFiberGrams": 2,
+        "sugarsGrams": 39,
+        "proteinGrams": 5,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 25,
+        "caffeineMg": 105
+      }
+    },
+    {
+      "category": "Frappuccino® Light Blended Coffee",
+      "name": "Java Chip",
+      "preparation": "Tall Nonfat Milk",
+      "nutrition": {
+        "calories": 150,
+        "fatGrams": {
+          "total": 3,
+          "trans": 2,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 170,
+        "cholesterolMg": 30,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 27,
+        "proteinGrams": 4,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 20,
+        "caffeineMg": 70
+      }
+    },
+    {
+      "category": "Frappuccino® Light Blended Coffee",
+      "name": "Java Chip",
+      "preparation": "Venti Nonfat Milk",
+      "nutrition": {
+        "calories": 290,
+        "fatGrams": {
+          "total": 5,
+          "trans": 4,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 320,
+        "cholesterolMg": 58,
+        "dietaryFiberGrams": 2,
+        "sugarsGrams": 52,
+        "proteinGrams": 7,
+        "vitaminA": 8,
+        "vitaminC": 0,
+        "calcium": 15,
+        "iron": 35,
+        "caffeineMg": 165
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Java Chip (Without Whipped Cream)",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 310,
+        "fatGrams": {
+          "total": 4,
+          "trans": 3,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 250,
+        "cholesterolMg": 67,
+        "dietaryFiberGrams": 2,
+        "sugarsGrams": 62,
+        "proteinGrams": 5,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 25,
+        "caffeineMg": 110
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Java Chip (Without Whipped Cream)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 220,
+        "fatGrams": {
+          "total": 4,
+          "trans": 2.5,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 170,
+        "cholesterolMg": 45,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 42,
+        "proteinGrams": 3,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 20,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Java Chip (Without Whipped Cream)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 310,
+        "fatGrams": {
+          "total": 6,
+          "trans": 3.5,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 240,
+        "cholesterolMg": 65,
+        "dietaryFiberGrams": 2,
+        "sugarsGrams": 60,
+        "proteinGrams": 4,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 30,
+        "caffeineMg": 110
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Java Chip (Without Whipped Cream)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 430,
+        "fatGrams": {
+          "total": 8,
+          "trans": 4.5,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 330,
+        "cholesterolMg": 88,
+        "dietaryFiberGrams": 3,
+        "sugarsGrams": 80,
+        "proteinGrams": 6,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 40,
+        "caffeineMg": 145
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Java Chip (Without Whipped Cream)",
+      "preparation": "Tall Nonfat Milk",
+      "nutrition": {
+        "calories": 220,
+        "fatGrams": {
+          "total": 3,
+          "trans": 2,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 170,
+        "cholesterolMg": 47,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 44,
+        "proteinGrams": 4,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 20,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Java Chip (Without Whipped Cream)",
+      "preparation": "Venti Nonfat Milk",
+      "nutrition": {
+        "calories": 420,
+        "fatGrams": {
+          "total": 5,
+          "trans": 4,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 340,
+        "cholesterolMg": 90,
+        "dietaryFiberGrams": 2,
+        "sugarsGrams": 84,
+        "proteinGrams": 7,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 35,
+        "caffeineMg": 145
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Java Chip (Without Whipped Cream)",
+      "preparation": "Whole Milk",
+      "nutrition": {
+        "calories": 240,
+        "fatGrams": {
+          "total": 5,
+          "trans": 3.5,
+          "saturated": 0.1
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 170,
+        "cholesterolMg": 47,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 44,
+        "proteinGrams": 4,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 8,
+        "iron": 20,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Java Chip (Without Whipped Cream)",
+      "preparation": "Whole Milk",
+      "nutrition": {
+        "calories": 340,
+        "fatGrams": {
+          "total": 7,
+          "trans": 5,
+          "saturated": 0.1
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 250,
+        "cholesterolMg": 67,
+        "dietaryFiberGrams": 2,
+        "sugarsGrams": 62,
+        "proteinGrams": 5,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 25,
+        "caffeineMg": 110
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Java Chip (Without Whipped Cream)",
+      "preparation": "Whole Milk",
+      "nutrition": {
+        "calories": 460,
+        "fatGrams": {
+          "total": 10,
+          "trans": 7,
+          "saturated": 0.2
+        },
+        "sodiumMg": 15,
+        "totalCarbohydratesGrams": 340,
+        "cholesterolMg": 90,
+        "dietaryFiberGrams": 2,
+        "sugarsGrams": 84,
+        "proteinGrams": 7,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 15,
+        "iron": 35,
+        "caffeineMg": 145
+      }
+    },
+    {
+      "category": "Frappuccino® Light Blended Coffee",
+      "name": "Mocha",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 150,
+        "fatGrams": {
+          "total": 1,
+          "trans": 0.5,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 200,
+        "cholesterolMg": 33,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 30,
+        "proteinGrams": 4,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 8,
+        "caffeineMg": 95
+      }
+    },
+    {
+      "category": "Frappuccino® Light Blended Coffee",
+      "name": "Mocha",
+      "preparation": "Tall Nonfat Milk",
+      "nutrition": {
+        "calories": 110,
+        "fatGrams": {
+          "total": 0.5,
+          "trans": 0.4,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 150,
+        "cholesterolMg": 24,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 23,
+        "proteinGrams": 3,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 8,
+        "iron": 6,
+        "caffeineMg": 70
+      }
+    },
+    {
+      "category": "Frappuccino® Light Blended Coffee",
+      "name": "Mocha",
+      "preparation": "Venti Nonfat Milk",
+      "nutrition": {
+        "calories": 210,
+        "fatGrams": {
+          "total": 1,
+          "trans": 0.5,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 280,
+        "cholesterolMg": 46,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 42,
+        "proteinGrams": 6,
+        "vitaminA": 8,
+        "vitaminC": 0,
+        "calcium": 15,
+        "iron": 10,
+        "caffeineMg": 130
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Mocha (Without Whipped Cream)",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 260,
+        "fatGrams": {
+          "total": 1,
+          "trans": 0.5,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 220,
+        "cholesterolMg": 61,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 58,
+        "proteinGrams": 4,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 8,
+        "caffeineMg": 110
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Mocha (Without Whipped Cream)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 180,
+        "fatGrams": {
+          "total": 2,
+          "trans": 0.5,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 150,
+        "cholesterolMg": 40,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 38,
+        "proteinGrams": 3,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 10,
+        "caffeineMg": 70
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Mocha (Without Whipped Cream)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 260,
+        "fatGrams": {
+          "total": 2.5,
+          "trans": 0.5,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 220,
+        "cholesterolMg": 59,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 55,
+        "proteinGrams": 4,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 15,
+        "caffeineMg": 110
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Mocha (Without Whipped Cream)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 350,
+        "fatGrams": {
+          "total": 3,
+          "trans": 1,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 290,
+        "cholesterolMg": 78,
+        "dietaryFiberGrams": 2,
+        "sugarsGrams": 73,
+        "proteinGrams": 6,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 20,
+        "caffeineMg": 140
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Mocha (Without Whipped Cream)",
+      "preparation": "Tall Nonfat Milk",
+      "nutrition": {
+        "calories": 180,
+        "fatGrams": {
+          "total": 0.5,
+          "trans": 0.4,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 150,
+        "cholesterolMg": 42,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 40,
+        "proteinGrams": 3,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 8,
+        "caffeineMg": 130
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Mocha (Without Whipped Cream)",
+      "preparation": "Venti Nonfat Milk",
+      "nutrition": {
+        "calories": 340,
+        "fatGrams": {
+          "total": 1,
+          "trans": 0.5,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 300,
+        "cholesterolMg": 80,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 76,
+        "proteinGrams": 7,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 15,
+        "iron": 10,
+        "caffeineMg": 140
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Mocha (Without Whipped Cream)",
+      "preparation": "Whole Milk",
+      "nutrition": {
+        "calories": 200,
+        "fatGrams": {
+          "total": 3,
+          "trans": 2,
+          "saturated": 0.1
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 160,
+        "cholesterolMg": 42,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 40,
+        "proteinGrams": 3,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 8,
+        "iron": 6,
+        "caffeineMg": 70
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Mocha (Without Whipped Cream)",
+      "preparation": "Whole Milk",
+      "nutrition": {
+        "calories": 290,
+        "fatGrams": {
+          "total": 4,
+          "trans": 2.5,
+          "saturated": 0.1
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 220,
+        "cholesterolMg": 61,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 58,
+        "proteinGrams": 4,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 8,
+        "caffeineMg": 110
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Coffee",
+      "name": "Mocha (Without Whipped Cream)",
+      "preparation": "Whole Milk",
+      "nutrition": {
+        "calories": 390,
+        "fatGrams": {
+          "total": 6,
+          "trans": 3.5,
+          "saturated": 0.1
+        },
+        "sodiumMg": 15,
+        "totalCarbohydratesGrams": 300,
+        "cholesterolMg": 80,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 76,
+        "proteinGrams": 6,
+        "vitaminA": 8,
+        "vitaminC": 0,
+        "calcium": 15,
+        "iron": 10,
+        "caffeineMg": 140
+      }
+    },
+    {
+      "category": "Smoothies",
+      "name": "Orange Mango Banana Smoothie",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 270,
+        "fatGrams": {
+          "total": 1.5,
+          "trans": 0.5,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 125,
+        "cholesterolMg": 53,
+        "dietaryFiberGrams": 6,
+        "sugarsGrams": 37,
+        "proteinGrams": 16,
+        "vitaminA": 50,
+        "vitaminC": 80,
+        "calcium": 10,
+        "iron": 6,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Smoothies",
+      "name": "Orange Mango Banana Smoothie",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 260,
+        "fatGrams": {
+          "total": 1,
+          "trans": 0.3,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 120,
+        "cholesterolMg": 54,
+        "dietaryFiberGrams": 6,
+        "sugarsGrams": 37,
+        "proteinGrams": 16,
+        "vitaminA": 50,
+        "vitaminC": 80,
+        "calcium": 10,
+        "iron": 30,
+        "caffeineMg": 15
+      }
+    },
+    {
+      "category": "Smoothies",
+      "name": "Orange Mango Banana Smoothie",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 270,
+        "fatGrams": {
+          "total": 1.5,
+          "trans": 0.4,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 120,
+        "cholesterolMg": 53,
+        "dietaryFiberGrams": 6,
+        "sugarsGrams": 36,
+        "proteinGrams": 15,
+        "vitaminA": 50,
+        "vitaminC": 80,
+        "calcium": 10,
+        "iron": 6,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Shaken Iced Beverages",
+      "name": "Shaken Iced Tazo® Tea (With Classic Syrup)",
+      "preparation": "Grande",
+      "nutrition": {
+        "calories": 80,
+        "fatGrams": {
+          "total": 0,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 0,
+        "cholesterolMg": 21,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 21,
+        "proteinGrams": 0,
+        "vitaminA": 0,
+        "vitaminC": 0,
+        "calcium": 0,
+        "iron": 0,
+        "caffeineMg": null
+      }
+    },
+    {
+      "category": "Shaken Iced Beverages",
+      "name": "Shaken Iced Tazo® Tea (With Classic Syrup)",
+      "preparation": "Tall",
+      "nutrition": {
+        "calories": 60,
+        "fatGrams": {
+          "total": 0,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 0,
+        "cholesterolMg": 15,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 15,
+        "proteinGrams": 0,
+        "vitaminA": 0,
+        "vitaminC": 0,
+        "calcium": 0,
+        "iron": 6,
+        "caffeineMg": 170
+      }
+    },
+    {
+      "category": "Shaken Iced Beverages",
+      "name": "Shaken Iced Tazo® Tea (With Classic Syrup)",
+      "preparation": "Venti",
+      "nutrition": {
+        "calories": 120,
+        "fatGrams": {
+          "total": 0,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 0,
+        "cholesterolMg": 31,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 31,
+        "proteinGrams": 0,
+        "vitaminA": 0,
+        "vitaminC": 0,
+        "calcium": 0,
+        "iron": 0,
+        "caffeineMg": null
+      }
+    },
+    {
+      "category": "Shaken Iced Beverages",
+      "name": "Shaken Iced Tazo® Tea Lemonade (With Classic Syrup)",
+      "preparation": "Grande",
+      "nutrition": {
+        "calories": 130,
+        "fatGrams": {
+          "total": 0,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 0,
+        "cholesterolMg": 33,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 33,
+        "proteinGrams": 0.1,
+        "vitaminA": 0,
+        "vitaminC": 15,
+        "calcium": 0,
+        "iron": 0,
+        "caffeineMg": null
+      }
+    },
+    {
+      "category": "Shaken Iced Beverages",
+      "name": "Shaken Iced Tazo® Tea Lemonade (With Classic Syrup)",
+      "preparation": "Tall",
+      "nutrition": {
+        "calories": 100,
+        "fatGrams": {
+          "total": 0,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 0,
+        "cholesterolMg": 25,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 24,
+        "proteinGrams": 0.1,
+        "vitaminA": 0,
+        "vitaminC": 10,
+        "calcium": 0,
+        "iron": 0,
+        "caffeineMg": null
+      }
+    },
+    {
+      "category": "Shaken Iced Beverages",
+      "name": "Shaken Iced Tazo® Tea Lemonade (With Classic Syrup)",
+      "preparation": "Venti",
+      "nutrition": {
+        "calories": 190,
+        "fatGrams": {
+          "total": 0,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 0,
+        "cholesterolMg": 49,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 49,
+        "proteinGrams": 0.1,
+        "vitaminA": 0,
+        "vitaminC": 20,
+        "calcium": 0,
+        "iron": 0,
+        "caffeineMg": null
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Skinny Latte (Any Flavour)",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 120,
+        "fatGrams": {
+          "total": 0.3,
+          "trans": 0.2,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 160,
+        "cholesterolMg": 18,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 16,
+        "proteinGrams": 12,
+        "vitaminA": 20,
+        "vitaminC": 0,
+        "calcium": 35,
+        "iron": 0,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Skinny Latte (Any Flavour)",
+      "preparation": "Short Nonfat Milk",
+      "nutrition": {
+        "calories": 60,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 80,
+        "cholesterolMg": 9,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 8,
+        "proteinGrams": 6,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 0,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Skinny Latte (Any Flavour)",
+      "preparation": "Tall Nonfat Milk",
+      "nutrition": {
+        "calories": 100,
+        "fatGrams": {
+          "total": 0.2,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 125,
+        "cholesterolMg": 14,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 13,
+        "proteinGrams": 9,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 30,
+        "iron": 0,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Skinny Latte (Any Flavour)",
+      "preparation": "Venti Nonfat Milk",
+      "nutrition": {
+        "calories": 160,
+        "fatGrams": {
+          "total": 0.3,
+          "trans": 0.2,
+          "saturated": 0
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 200,
+        "cholesterolMg": 24,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 21,
+        "proteinGrams": 15,
+        "vitaminA": 25,
+        "vitaminC": 0,
+        "calcium": 50,
+        "iron": 0,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Crème",
+      "name": "Strawberries & Crème (Without Whipped Cream)",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 230,
+        "fatGrams": {
+          "total": 0.2,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 190,
+        "cholesterolMg": 53,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 52,
+        "proteinGrams": 4,
+        "vitaminA": 8,
+        "vitaminC": 6,
+        "calcium": 15,
+        "iron": 4,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Crème",
+      "name": "Strawberries & Crème (Without Whipped Cream)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 170,
+        "fatGrams": {
+          "total": 1.5,
+          "trans": 0.2,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 135,
+        "cholesterolMg": 37,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 35,
+        "proteinGrams": 3,
+        "vitaminA": 4,
+        "vitaminC": 6,
+        "calcium": 10,
+        "iron": 6,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Crème",
+      "name": "Strawberries & Crème (Without Whipped Cream)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 240,
+        "fatGrams": {
+          "total": 2,
+          "trans": 0.2,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 180,
+        "cholesterolMg": 51,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 49,
+        "proteinGrams": 3,
+        "vitaminA": 4,
+        "vitaminC": 6,
+        "calcium": 15,
+        "iron": 8,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Crème",
+      "name": "Strawberries & Crème (Without Whipped Cream)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 320,
+        "fatGrams": {
+          "total": 3,
+          "trans": 0.4,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 250,
+        "cholesterolMg": 67,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 64,
+        "proteinGrams": 5,
+        "vitaminA": 6,
+        "vitaminC": 8,
+        "calcium": 20,
+        "iron": 10,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Crème",
+      "name": "Strawberries & Crème (Without Whipped Cream)",
+      "preparation": "Tall Nonfat Milk",
+      "nutrition": {
+        "calories": 170,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 140,
+        "cholesterolMg": 39,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 38,
+        "proteinGrams": 3,
+        "vitaminA": 6,
+        "vitaminC": 6,
+        "calcium": 10,
+        "iron": 2,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Crème",
+      "name": "Strawberries & Crème (Without Whipped Cream)",
+      "preparation": "Venti Nonfat Milk",
+      "nutrition": {
+        "calories": 310,
+        "fatGrams": {
+          "total": 0.2,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 260,
+        "cholesterolMg": 70,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 69,
+        "proteinGrams": 6,
+        "vitaminA": 10,
+        "vitaminC": 8,
+        "calcium": 20,
+        "iron": 4,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Crème",
+      "name": "Strawberries & Crème (Without Whipped Cream)",
+      "preparation": "Whole Milk",
+      "nutrition": {
+        "calories": 190,
+        "fatGrams": {
+          "total": 3,
+          "trans": 1.5,
+          "saturated": 0.1
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 140,
+        "cholesterolMg": 38,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 37,
+        "proteinGrams": 3,
+        "vitaminA": 4,
+        "vitaminC": 6,
+        "calcium": 10,
+        "iron": 2,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Crème",
+      "name": "Strawberries & Crème (Without Whipped Cream)",
+      "preparation": "Whole Milk",
+      "nutrition": {
+        "calories": 260,
+        "fatGrams": {
+          "total": 4,
+          "trans": 2,
+          "saturated": 0.1
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 190,
+        "cholesterolMg": 53,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 52,
+        "proteinGrams": 4,
+        "vitaminA": 6,
+        "vitaminC": 6,
+        "calcium": 15,
+        "iron": 4,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Crème",
+      "name": "Strawberries & Crème (Without Whipped Cream)",
+      "preparation": "Whole Milk",
+      "nutrition": {
+        "calories": 350,
+        "fatGrams": {
+          "total": 6,
+          "trans": 3,
+          "saturated": 0.2
+        },
+        "sodiumMg": 15,
+        "totalCarbohydratesGrams": 260,
+        "cholesterolMg": 70,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 68,
+        "proteinGrams": 6,
+        "vitaminA": 8,
+        "vitaminC": 8,
+        "calcium": 20,
+        "iron": 4,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Smoothies",
+      "name": "Strawberry Banana Smoothie",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 290,
+        "fatGrams": {
+          "total": 2,
+          "trans": 1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 125,
+        "cholesterolMg": 58,
+        "dietaryFiberGrams": 7,
+        "sugarsGrams": 41,
+        "proteinGrams": 16,
+        "vitaminA": 4,
+        "vitaminC": 100,
+        "calcium": 10,
+        "iron": 8,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Smoothies",
+      "name": "Strawberry Banana Smoothie",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 290,
+        "fatGrams": {
+          "total": 1,
+          "trans": 0.3,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 125,
+        "cholesterolMg": 58,
+        "dietaryFiberGrams": 7,
+        "sugarsGrams": 41,
+        "proteinGrams": 16,
+        "vitaminA": 4,
+        "vitaminC": 100,
+        "calcium": 10,
+        "iron": 8,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Smoothies",
+      "name": "Strawberry Banana Smoothie",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 290,
+        "fatGrams": {
+          "total": 2,
+          "trans": 0.4,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 120,
+        "cholesterolMg": 58,
+        "dietaryFiberGrams": 8,
+        "sugarsGrams": 40,
+        "proteinGrams": 16,
+        "vitaminA": 2,
+        "vitaminC": 100,
+        "calcium": 10,
+        "iron": 8,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Chai Tea Latte",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 120,
+        "fatGrams": {
+          "total": 2,
+          "trans": 1,
+          "saturated": 0.1
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 55,
+        "cholesterolMg": 22,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 21,
+        "proteinGrams": 4,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 0,
+        "caffeineMg": 50
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Chai Tea Latte",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 190,
+        "fatGrams": {
+          "total": 3.5,
+          "trans": 1.5,
+          "saturated": 0.1
+        },
+        "sodiumMg": 15,
+        "totalCarbohydratesGrams": 90,
+        "cholesterolMg": 34,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 32,
+        "proteinGrams": 6,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 2,
+        "caffeineMg": 70
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Chai Tea Latte",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 240,
+        "fatGrams": {
+          "total": 4.5,
+          "trans": 2,
+          "saturated": 0.1
+        },
+        "sodiumMg": 20,
+        "totalCarbohydratesGrams": 115,
+        "cholesterolMg": 45,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 42,
+        "proteinGrams": 8,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 25,
+        "iron": 2,
+        "caffeineMg": 95
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Chai Tea Latte",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 310,
+        "fatGrams": {
+          "total": 6,
+          "trans": 3,
+          "saturated": 0.2
+        },
+        "sodiumMg": 25,
+        "totalCarbohydratesGrams": 150,
+        "cholesterolMg": 56,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 53,
+        "proteinGrams": 10,
+        "vitaminA": 15,
+        "vitaminC": 2,
+        "calcium": 30,
+        "iron": 2,
+        "caffeineMg": 120
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Chai Tea Latte",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 210,
+        "fatGrams": {
+          "total": 0.2,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 105,
+        "cholesterolMg": 45,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 43,
+        "proteinGrams": 8,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 25,
+        "iron": 2,
+        "caffeineMg": 95
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Chai Tea Latte",
+      "preparation": "Short Nonfat Milk",
+      "nutrition": {
+        "calories": 100,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 50,
+        "cholesterolMg": 22,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 21,
+        "proteinGrams": 4,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 0,
+        "caffeineMg": 50
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Chai Tea Latte",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 110,
+        "fatGrams": {
+          "total": 1.5,
+          "trans": 0.2,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 45,
+        "cholesterolMg": 20,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 18,
+        "proteinGrams": 3,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 6,
+        "caffeineMg": 50
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Chai Tea Latte",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 160,
+        "fatGrams": {
+          "total": 2.5,
+          "trans": 0.3,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 70,
+        "cholesterolMg": 31,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 28,
+        "proteinGrams": 5,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 10,
+        "caffeineMg": 70
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Chai Tea Latte",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 220,
+        "fatGrams": {
+          "total": 3.5,
+          "trans": 0.4,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 90,
+        "cholesterolMg": 41,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 37,
+        "proteinGrams": 6,
+        "vitaminA": 8,
+        "vitaminC": 0,
+        "calcium": 25,
+        "iron": 10,
+        "caffeineMg": 95
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Chai Tea Latte",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 280,
+        "fatGrams": {
+          "total": 4.5,
+          "trans": 0.5,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 115,
+        "cholesterolMg": 51,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 46,
+        "proteinGrams": 8,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 30,
+        "iron": 15,
+        "caffeineMg": 120
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Chai Tea Latte",
+      "preparation": "Tall Nonfat Milk",
+      "nutrition": {
+        "calories": 160,
+        "fatGrams": {
+          "total": 0.2,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 80,
+        "cholesterolMg": 34,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 32,
+        "proteinGrams": 6,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 2,
+        "caffeineMg": 70
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Chai Tea Latte",
+      "preparation": "Venti Nonfat Milk",
+      "nutrition": {
+        "calories": 260,
+        "fatGrams": {
+          "total": 0.3,
+          "trans": 0.2,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 135,
+        "cholesterolMg": 57,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 54,
+        "proteinGrams": 10,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 35,
+        "iron": 2,
+        "caffeineMg": 120
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Full-Leaf Red Tea Latte (Vanilla Rooibos)",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 90,
+        "fatGrams": {
+          "total": 2,
+          "trans": 1,
+          "saturated": 0.1
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 50,
+        "cholesterolMg": 15,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 15,
+        "proteinGrams": 3,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 0,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Full-Leaf Red Tea Latte (Vanilla Rooibos)",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 140,
+        "fatGrams": {
+          "total": 3,
+          "trans": 1.5,
+          "saturated": 0.1
+        },
+        "sodiumMg": 15,
+        "totalCarbohydratesGrams": 75,
+        "cholesterolMg": 23,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 23,
+        "proteinGrams": 5,
+        "vitaminA": 8,
+        "vitaminC": 0,
+        "calcium": 15,
+        "iron": 0,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Full-Leaf Red Tea Latte (Vanilla Rooibos)",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 190,
+        "fatGrams": {
+          "total": 4,
+          "trans": 2,
+          "saturated": 0.1
+        },
+        "sodiumMg": 15,
+        "totalCarbohydratesGrams": 95,
+        "cholesterolMg": 31,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 30,
+        "proteinGrams": 7,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 25,
+        "iron": 0,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Full-Leaf Red Tea Latte (Vanilla Rooibos)",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 230,
+        "fatGrams": {
+          "total": 5,
+          "trans": 2.5,
+          "saturated": 0.2
+        },
+        "sodiumMg": 20,
+        "totalCarbohydratesGrams": 125,
+        "cholesterolMg": 38,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 38,
+        "proteinGrams": 9,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 30,
+        "iron": 0,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Full-Leaf Red Tea Latte (Vanilla Rooibos)",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 150,
+        "fatGrams": {
+          "total": 0.2,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 85,
+        "cholesterolMg": 31,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 31,
+        "proteinGrams": 7,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 25,
+        "iron": 0,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Full-Leaf Red Tea Latte (Vanilla Rooibos)",
+      "preparation": "Short Nonfat Milk",
+      "nutrition": {
+        "calories": 80,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 45,
+        "cholesterolMg": 16,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 16,
+        "proteinGrams": 4,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 0,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Full-Leaf Red Tea Latte (Vanilla Rooibos)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 80,
+        "fatGrams": {
+          "total": 1.5,
+          "trans": 0.2,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 40,
+        "cholesterolMg": 14,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 13,
+        "proteinGrams": 3,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 6,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Full-Leaf Red Tea Latte (Vanilla Rooibos)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 130,
+        "fatGrams": {
+          "total": 2.5,
+          "trans": 0.3,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 60,
+        "cholesterolMg": 21,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 19,
+        "proteinGrams": 4,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 8,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Full-Leaf Red Tea Latte (Vanilla Rooibos)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 170,
+        "fatGrams": {
+          "total": 3.5,
+          "trans": 0.4,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 80,
+        "cholesterolMg": 27,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 25,
+        "proteinGrams": 6,
+        "vitaminA": 8,
+        "vitaminC": 0,
+        "calcium": 25,
+        "iron": 10,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Full-Leaf Red Tea Latte (Vanilla Rooibos)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 210,
+        "fatGrams": {
+          "total": 4,
+          "trans": 0.5,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 100,
+        "cholesterolMg": 34,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 32,
+        "proteinGrams": 7,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 30,
+        "iron": 15,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Full-Leaf Red Tea Latte (Vanilla Rooibos)",
+      "preparation": "Tall Nonfat Milk",
+      "nutrition": {
+        "calories": 120,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 65,
+        "cholesterolMg": 23,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 23,
+        "proteinGrams": 5,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 0,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Full-Leaf Red Tea Latte (Vanilla Rooibos)",
+      "preparation": "Venti Nonfat Milk",
+      "nutrition": {
+        "calories": 190,
+        "fatGrams": {
+          "total": 0.2,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 110,
+        "cholesterolMg": 39,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 39,
+        "proteinGrams": 9,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 30,
+        "iron": 0,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Full-Leaf Tea Latte",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 90,
+        "fatGrams": {
+          "total": 2,
+          "trans": 1,
+          "saturated": 0.1
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 50,
+        "cholesterolMg": 15,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 15,
+        "proteinGrams": 3,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 0,
+        "caffeineMg": null
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Full-Leaf Tea Latte",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 140,
+        "fatGrams": {
+          "total": 3,
+          "trans": 1.5,
+          "saturated": 0.1
+        },
+        "sodiumMg": 15,
+        "totalCarbohydratesGrams": 75,
+        "cholesterolMg": 23,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 23,
+        "proteinGrams": 5,
+        "vitaminA": 8,
+        "vitaminC": 0,
+        "calcium": 15,
+        "iron": 0,
+        "caffeineMg": null
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Full-Leaf Tea Latte",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 190,
+        "fatGrams": {
+          "total": 4,
+          "trans": 2,
+          "saturated": 0.1
+        },
+        "sodiumMg": 15,
+        "totalCarbohydratesGrams": 95,
+        "cholesterolMg": 31,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 30,
+        "proteinGrams": 7,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 25,
+        "iron": 0,
+        "caffeineMg": null
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Full-Leaf Tea Latte",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 230,
+        "fatGrams": {
+          "total": 5,
+          "trans": 2.5,
+          "saturated": 0.2
+        },
+        "sodiumMg": 20,
+        "totalCarbohydratesGrams": 125,
+        "cholesterolMg": 38,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 38,
+        "proteinGrams": 9,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 30,
+        "iron": 0,
+        "caffeineMg": null
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Full-Leaf Tea Latte",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 150,
+        "fatGrams": {
+          "total": 0.2,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 85,
+        "cholesterolMg": 31,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 31,
+        "proteinGrams": 7,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 25,
+        "iron": 0,
+        "caffeineMg": null
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Full-Leaf Tea Latte",
+      "preparation": "Short Nonfat Milk",
+      "nutrition": {
+        "calories": 80,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 45,
+        "cholesterolMg": 16,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 16,
+        "proteinGrams": 4,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 0,
+        "caffeineMg": null
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Full-Leaf Tea Latte",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 80,
+        "fatGrams": {
+          "total": 1.5,
+          "trans": 0.2,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 40,
+        "cholesterolMg": 14,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 13,
+        "proteinGrams": 3,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 6,
+        "caffeineMg": null
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Full-Leaf Tea Latte",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 130,
+        "fatGrams": {
+          "total": 2.5,
+          "trans": 0.3,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 60,
+        "cholesterolMg": 21,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 19,
+        "proteinGrams": 4,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 8,
+        "caffeineMg": null
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Full-Leaf Tea Latte",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 170,
+        "fatGrams": {
+          "total": 3.5,
+          "trans": 0.4,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 80,
+        "cholesterolMg": 27,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 25,
+        "proteinGrams": 6,
+        "vitaminA": 8,
+        "vitaminC": 0,
+        "calcium": 25,
+        "iron": 10,
+        "caffeineMg": null
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Full-Leaf Tea Latte",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 210,
+        "fatGrams": {
+          "total": 4,
+          "trans": 0.5,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 100,
+        "cholesterolMg": 34,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 32,
+        "proteinGrams": 7,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 30,
+        "iron": 15,
+        "caffeineMg": null
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Full-Leaf Tea Latte",
+      "preparation": "Tall Nonfat Milk",
+      "nutrition": {
+        "calories": 120,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 65,
+        "cholesterolMg": 23,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 23,
+        "proteinGrams": 5,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 0,
+        "caffeineMg": null
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Full-Leaf Tea Latte",
+      "preparation": "Venti Nonfat Milk",
+      "nutrition": {
+        "calories": 190,
+        "fatGrams": {
+          "total": 0.2,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 110,
+        "cholesterolMg": 39,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 39,
+        "proteinGrams": 9,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 30,
+        "iron": 0,
+        "caffeineMg": null
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Green Tea Latte",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 170,
+        "fatGrams": {
+          "total": 4,
+          "trans": 2,
+          "saturated": 0.1
+        },
+        "sodiumMg": 15,
+        "totalCarbohydratesGrams": 95,
+        "cholesterolMg": 26,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 25,
+        "proteinGrams": 7,
+        "vitaminA": 10,
+        "vitaminC": 6,
+        "calcium": 20,
+        "iron": 2,
+        "caffeineMg": 25
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Green Tea Latte",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 260,
+        "fatGrams": {
+          "total": 6,
+          "trans": 3,
+          "saturated": 0.2
+        },
+        "sodiumMg": 25,
+        "totalCarbohydratesGrams": 140,
+        "cholesterolMg": 41,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 40,
+        "proteinGrams": 10,
+        "vitaminA": 15,
+        "vitaminC": 10,
+        "calcium": 35,
+        "iron": 4,
+        "caffeineMg": 55
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Green Tea Latte",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 350,
+        "fatGrams": {
+          "total": 8,
+          "trans": 4,
+          "saturated": 0.2
+        },
+        "sodiumMg": 30,
+        "totalCarbohydratesGrams": 180,
+        "cholesterolMg": 57,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 55,
+        "proteinGrams": 14,
+        "vitaminA": 20,
+        "vitaminC": 15,
+        "calcium": 45,
+        "iron": 4,
+        "caffeineMg": 80
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Green Tea Latte",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 450,
+        "fatGrams": {
+          "total": 10,
+          "trans": 5,
+          "saturated": 0.3
+        },
+        "sodiumMg": 40,
+        "totalCarbohydratesGrams": 230,
+        "cholesterolMg": 72,
+        "dietaryFiberGrams": 2,
+        "sugarsGrams": 71,
+        "proteinGrams": 17,
+        "vitaminA": 25,
+        "vitaminC": 20,
+        "calcium": 50,
+        "iron": 6,
+        "caffeineMg": 110
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Green Tea Latte",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 290,
+        "fatGrams": {
+          "total": 0.5,
+          "trans": 0.2,
+          "saturated": 0
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 160,
+        "cholesterolMg": 57,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 56,
+        "proteinGrams": 14,
+        "vitaminA": 25,
+        "vitaminC": 15,
+        "calcium": 45,
+        "iron": 4,
+        "caffeineMg": 80
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Green Tea Latte",
+      "preparation": "Short Nonfat Milk",
+      "nutrition": {
+        "calories": 130,
+        "fatGrams": {
+          "total": 0.2,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 85,
+        "cholesterolMg": 26,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 25,
+        "proteinGrams": 7,
+        "vitaminA": 10,
+        "vitaminC": 4,
+        "calcium": 20,
+        "iron": 2,
+        "caffeineMg": 25
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Green Tea Latte",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 140,
+        "fatGrams": {
+          "total": 3,
+          "trans": 0.4,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 70,
+        "cholesterolMg": 22,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 20,
+        "proteinGrams": 6,
+        "vitaminA": 8,
+        "vitaminC": 4,
+        "calcium": 20,
+        "iron": 10,
+        "caffeineMg": 25
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Green Tea Latte",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 230,
+        "fatGrams": {
+          "total": 4.5,
+          "trans": 0.5,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 110,
+        "cholesterolMg": 36,
+        "dietaryFiberGrams": 2,
+        "sugarsGrams": 33,
+        "proteinGrams": 9,
+        "vitaminA": 10,
+        "vitaminC": 10,
+        "calcium": 35,
+        "iron": 15,
+        "caffeineMg": 55
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Green Tea Latte",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 310,
+        "fatGrams": {
+          "total": 6,
+          "trans": 1,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 140,
+        "cholesterolMg": 50,
+        "dietaryFiberGrams": 3,
+        "sugarsGrams": 46,
+        "proteinGrams": 11,
+        "vitaminA": 15,
+        "vitaminC": 15,
+        "calcium": 45,
+        "iron": 25,
+        "caffeineMg": 80
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Green Tea Latte",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 390,
+        "fatGrams": {
+          "total": 8,
+          "trans": 1,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 180,
+        "cholesterolMg": 64,
+        "dietaryFiberGrams": 4,
+        "sugarsGrams": 58,
+        "proteinGrams": 14,
+        "vitaminA": 20,
+        "vitaminC": 20,
+        "calcium": 60,
+        "iron": 30,
+        "caffeineMg": 110
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Green Tea Latte",
+      "preparation": "Tall Nonfat Milk",
+      "nutrition": {
+        "calories": 210,
+        "fatGrams": {
+          "total": 0.4,
+          "trans": 0.2,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 125,
+        "cholesterolMg": 42,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 41,
+        "proteinGrams": 11,
+        "vitaminA": 20,
+        "vitaminC": 10,
+        "calcium": 35,
+        "iron": 4,
+        "caffeineMg": 55
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Green Tea Latte",
+      "preparation": "Venti Nonfat Milk",
+      "nutrition": {
+        "calories": 370,
+        "fatGrams": {
+          "total": 0.5,
+          "trans": 0.3,
+          "saturated": 0
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 200,
+        "cholesterolMg": 73,
+        "dietaryFiberGrams": 2,
+        "sugarsGrams": 71,
+        "proteinGrams": 18,
+        "vitaminA": 30,
+        "vitaminC": 20,
+        "calcium": 60,
+        "iron": 6,
+        "caffeineMg": 110
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Tea",
+      "preparation": "Grande",
+      "nutrition": {
+        "calories": 0,
+        "fatGrams": {
+          "total": 0,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 0,
+        "cholesterolMg": 0,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 0,
+        "proteinGrams": 0,
+        "vitaminA": 0,
+        "vitaminC": 0,
+        "calcium": 0,
+        "iron": 0,
+        "caffeineMg": null
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Tea",
+      "preparation": "Short",
+      "nutrition": {
+        "calories": 0,
+        "fatGrams": {
+          "total": 0,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 0,
+        "cholesterolMg": 0,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 0,
+        "proteinGrams": 0,
+        "vitaminA": 0,
+        "vitaminC": 0,
+        "calcium": 0,
+        "iron": 0,
+        "caffeineMg": null
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Tea",
+      "preparation": "Tall",
+      "nutrition": {
+        "calories": 0,
+        "fatGrams": {
+          "total": 0,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 0,
+        "cholesterolMg": 0,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 0,
+        "proteinGrams": 0,
+        "vitaminA": 0,
+        "vitaminC": 0,
+        "calcium": 0,
+        "iron": 0,
+        "caffeineMg": null
+      }
+    },
+    {
+      "category": "Tazo® Tea Drinks",
+      "name": "Tazo® Tea",
+      "preparation": "Venti",
+      "nutrition": {
+        "calories": 0,
+        "fatGrams": {
+          "total": 0,
+          "trans": 0,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 0,
+        "cholesterolMg": 0,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 0,
+        "proteinGrams": 0,
+        "vitaminA": 0,
+        "vitaminC": 0,
+        "calcium": 0,
+        "iron": 0,
+        "caffeineMg": null
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Crème",
+      "name": "Vanilla Bean (Without Whipped Cream)",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 240,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 230,
+        "cholesterolMg": 56,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 55,
+        "proteinGrams": 5,
+        "vitaminA": 8,
+        "vitaminC": 0,
+        "calcium": 15,
+        "iron": 0,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Crème",
+      "name": "Vanilla Bean (Without Whipped Cream)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 180,
+        "fatGrams": {
+          "total": 1.5,
+          "trans": 0.2,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 160,
+        "cholesterolMg": 37,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 35,
+        "proteinGrams": 3,
+        "vitaminA": 4,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 6,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Crème",
+      "name": "Vanilla Bean (Without Whipped Cream)",
+      "preparation": "Tall Nonfat Milk",
+      "nutrition": {
+        "calories": 170,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 160,
+        "cholesterolMg": 39,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 38,
+        "proteinGrams": 4,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 0,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Frappuccino® Blended Crème",
+      "name": "Vanilla Bean (Without Whipped Cream)",
+      "preparation": "Whole Milk",
+      "nutrition": {
+        "calories": 200,
+        "fatGrams": {
+          "total": 3.5,
+          "trans": 2,
+          "saturated": 0.1
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 160,
+        "cholesterolMg": 39,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 38,
+        "proteinGrams": 3,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 10,
+        "iron": 0,
+        "caffeineMg": 0
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Vanilla Latte (Or Other Flavoured Latte)",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 130,
+        "fatGrams": {
+          "total": 3.5,
+          "trans": 1.5,
+          "saturated": 0.1
+        },
+        "sodiumMg": 15,
+        "totalCarbohydratesGrams": 80,
+        "cholesterolMg": 18,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 17,
+        "proteinGrams": 6,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 0,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Vanilla Latte (Or Other Flavoured Latte)",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 200,
+        "fatGrams": {
+          "total": 5,
+          "trans": 2.5,
+          "saturated": 0.2
+        },
+        "sodiumMg": 20,
+        "totalCarbohydratesGrams": 125,
+        "cholesterolMg": 28,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 27,
+        "proteinGrams": 9,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 30,
+        "iron": 0,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Vanilla Latte (Or Other Flavoured Latte)",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 250,
+        "fatGrams": {
+          "total": 6,
+          "trans": 3.5,
+          "saturated": 0.2
+        },
+        "sodiumMg": 25,
+        "totalCarbohydratesGrams": 150,
+        "cholesterolMg": 37,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 35,
+        "proteinGrams": 12,
+        "vitaminA": 20,
+        "vitaminC": 2,
+        "calcium": 35,
+        "iron": 0,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Vanilla Latte (Or Other Flavoured Latte)",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 320,
+        "fatGrams": {
+          "total": 9,
+          "trans": 4.5,
+          "saturated": 0.3
+        },
+        "sodiumMg": 35,
+        "totalCarbohydratesGrams": 200,
+        "cholesterolMg": 46,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 44,
+        "proteinGrams": 15,
+        "vitaminA": 25,
+        "vitaminC": 2,
+        "calcium": 45,
+        "iron": 0,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Vanilla Latte (Or Other Flavoured Latte)",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 200,
+        "fatGrams": {
+          "total": 0.3,
+          "trans": 0.2,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 140,
+        "cholesterolMg": 37,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 35,
+        "proteinGrams": 12,
+        "vitaminA": 20,
+        "vitaminC": 0,
+        "calcium": 35,
+        "iron": 0,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Vanilla Latte (Or Other Flavoured Latte)",
+      "preparation": "Short Nonfat Milk",
+      "nutrition": {
+        "calories": 100,
+        "fatGrams": {
+          "total": 0.1,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 70,
+        "cholesterolMg": 19,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 18,
+        "proteinGrams": 6,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 0,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Vanilla Latte (Or Other Flavoured Latte)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 110,
+        "fatGrams": {
+          "total": 2.5,
+          "trans": 0.3,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 60,
+        "cholesterolMg": 16,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 13,
+        "proteinGrams": 5,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 20,
+        "iron": 8,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Vanilla Latte (Or Other Flavoured Latte)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 160,
+        "fatGrams": {
+          "total": 4,
+          "trans": 0.5,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 95,
+        "cholesterolMg": 23,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 20,
+        "proteinGrams": 7,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 30,
+        "iron": 15,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Vanilla Latte (Or Other Flavoured Latte)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 210,
+        "fatGrams": {
+          "total": 5,
+          "trans": 0.5,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 120,
+        "cholesterolMg": 31,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 26,
+        "proteinGrams": 9,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 35,
+        "iron": 15,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Vanilla Latte (Or Other Flavoured Latte)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 270,
+        "fatGrams": {
+          "total": 7,
+          "trans": 1,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 160,
+        "cholesterolMg": 39,
+        "dietaryFiberGrams": 2,
+        "sugarsGrams": 33,
+        "proteinGrams": 12,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 45,
+        "iron": 20,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Vanilla Latte (Or Other Flavoured Latte)",
+      "preparation": "Tall Nonfat Milk",
+      "nutrition": {
+        "calories": 150,
+        "fatGrams": {
+          "total": 0.2,
+          "trans": 0.1,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 110,
+        "cholesterolMg": 28,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 27,
+        "proteinGrams": 9,
+        "vitaminA": 15,
+        "vitaminC": 0,
+        "calcium": 30,
+        "iron": 0,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Classic Espresso Drinks",
+      "name": "Vanilla Latte (Or Other Flavoured Latte)",
+      "preparation": "Venti Nonfat Milk",
+      "nutrition": {
+        "calories": 250,
+        "fatGrams": {
+          "total": 0.3,
+          "trans": 0.2,
+          "saturated": 0
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 180,
+        "cholesterolMg": 47,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 45,
+        "proteinGrams": 15,
+        "vitaminA": 25,
+        "vitaminC": 0,
+        "calcium": 50,
+        "iron": 0,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "White Chocolate Mocha (Without Whipped Cream)",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 200,
+        "fatGrams": {
+          "total": 6,
+          "trans": 3.5,
+          "saturated": 0.1
+        },
+        "sodiumMg": 15,
+        "totalCarbohydratesGrams": 125,
+        "cholesterolMg": 31,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 29,
+        "proteinGrams": 7,
+        "vitaminA": 8,
+        "vitaminC": 2,
+        "calcium": 25,
+        "iron": 0,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "White Chocolate Mocha (Without Whipped Cream)",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 310,
+        "fatGrams": {
+          "total": 9,
+          "trans": 6,
+          "saturated": 0.1
+        },
+        "sodiumMg": 20,
+        "totalCarbohydratesGrams": 200,
+        "cholesterolMg": 46,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 44,
+        "proteinGrams": 11,
+        "vitaminA": 15,
+        "vitaminC": 2,
+        "calcium": 35,
+        "iron": 0,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "White Chocolate Mocha (Without Whipped Cream)",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 400,
+        "fatGrams": {
+          "total": 11,
+          "trans": 7,
+          "saturated": 0.2
+        },
+        "sodiumMg": 25,
+        "totalCarbohydratesGrams": 250,
+        "cholesterolMg": 61,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 58,
+        "proteinGrams": 15,
+        "vitaminA": 15,
+        "vitaminC": 2,
+        "calcium": 45,
+        "iron": 0,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "White Chocolate Mocha (Without Whipped Cream)",
+      "preparation": "2% Milk",
+      "nutrition": {
+        "calories": 510,
+        "fatGrams": {
+          "total": 15,
+          "trans": 9,
+          "saturated": 0.2
+        },
+        "sodiumMg": 35,
+        "totalCarbohydratesGrams": 330,
+        "cholesterolMg": 77,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 74,
+        "proteinGrams": 19,
+        "vitaminA": 20,
+        "vitaminC": 4,
+        "calcium": 60,
+        "iron": 2,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "White Chocolate Mocha (Without Whipped Cream)",
+      "preparation": "Grande Nonfat Milk",
+      "nutrition": {
+        "calories": 350,
+        "fatGrams": {
+          "total": 6,
+          "trans": 4.5,
+          "saturated": 0
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 240,
+        "cholesterolMg": 61,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 58,
+        "proteinGrams": 15,
+        "vitaminA": 20,
+        "vitaminC": 2,
+        "calcium": 45,
+        "iron": 2,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "White Chocolate Mocha (Without Whipped Cream)",
+      "preparation": "Short Nonfat Milk",
+      "nutrition": {
+        "calories": 180,
+        "fatGrams": {
+          "total": 3,
+          "trans": 2,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 120,
+        "cholesterolMg": 31,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 29,
+        "proteinGrams": 7,
+        "vitaminA": 10,
+        "vitaminC": 0,
+        "calcium": 25,
+        "iron": 0,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "White Chocolate Mocha (Without Whipped Cream)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 180,
+        "fatGrams": {
+          "total": 5,
+          "trans": 2.5,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 110,
+        "cholesterolMg": 28,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 25,
+        "proteinGrams": 6,
+        "vitaminA": 6,
+        "vitaminC": 0,
+        "calcium": 25,
+        "iron": 8,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "White Chocolate Mocha (Without Whipped Cream)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 280,
+        "fatGrams": {
+          "total": 8,
+          "trans": 3.5,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 170,
+        "cholesterolMg": 42,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 39,
+        "proteinGrams": 10,
+        "vitaminA": 10,
+        "vitaminC": 2,
+        "calcium": 35,
+        "iron": 10,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "White Chocolate Mocha (Without Whipped Cream)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 370,
+        "fatGrams": {
+          "total": 10,
+          "trans": 5,
+          "saturated": 0
+        },
+        "sodiumMg": 0,
+        "totalCarbohydratesGrams": 220,
+        "cholesterolMg": 56,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 51,
+        "proteinGrams": 13,
+        "vitaminA": 10,
+        "vitaminC": 2,
+        "calcium": 45,
+        "iron": 15,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "White Chocolate Mocha (Without Whipped Cream)",
+      "preparation": "Soymilk",
+      "nutrition": {
+        "calories": 460,
+        "fatGrams": {
+          "total": 13,
+          "trans": 6,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 290,
+        "cholesterolMg": 70,
+        "dietaryFiberGrams": 1,
+        "sugarsGrams": 64,
+        "proteinGrams": 16,
+        "vitaminA": 15,
+        "vitaminC": 2,
+        "calcium": 60,
+        "iron": 20,
+        "caffeineMg": 150
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "White Chocolate Mocha (Without Whipped Cream)",
+      "preparation": "Tall Nonfat Milk",
+      "nutrition": {
+        "calories": 270,
+        "fatGrams": {
+          "total": 4.5,
+          "trans": 3.5,
+          "saturated": 0
+        },
+        "sodiumMg": 5,
+        "totalCarbohydratesGrams": 190,
+        "cholesterolMg": 47,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 45,
+        "proteinGrams": 12,
+        "vitaminA": 15,
+        "vitaminC": 2,
+        "calcium": 35,
+        "iron": 0,
+        "caffeineMg": 75
+      }
+    },
+    {
+      "category": "Signature Espresso Drinks",
+      "name": "White Chocolate Mocha (Without Whipped Cream)",
+      "preparation": "Venti Nonfat Milk",
+      "nutrition": {
+        "calories": 450,
+        "fatGrams": {
+          "total": 7,
+          "trans": 6,
+          "saturated": 0
+        },
+        "sodiumMg": 10,
+        "totalCarbohydratesGrams": 310,
+        "cholesterolMg": 78,
+        "dietaryFiberGrams": 0,
+        "sugarsGrams": 74,
+        "proteinGrams": 19,
+        "vitaminA": 25,
+        "vitaminC": 2,
+        "calcium": 60,
+        "iron": 2,
+        "caffeineMg": 150
+      }
+    }
+  ]
+}

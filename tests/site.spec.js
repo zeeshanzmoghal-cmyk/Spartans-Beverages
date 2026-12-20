@@ -1,3 +1,6 @@
+// File to run Playwright tests against the site pages. Run with `npx playwright test` or `npm test`.
+// Auto generated file. DO NOT EDIT! This file is where all the Playwright tests are defined for the site pages. It checks navigation, animations, and layout across different pages of the site.
+
 const { test, expect } = require("@playwright/test");
 
 // Keep page routes and titles together so navigation checks use one source of truth.
@@ -11,7 +14,6 @@ const pages = [
 const destinations = [
     { name: "Home", path: "/index.html" },
     { name: "Menu", path: "/Menu/Menu.html" },
-    { name: "Order", path: "/Order/order.html" },
     { name: "Contact", path: "/Contact/contact.html" }
 ];
 
@@ -36,6 +38,7 @@ test.describe("Shared navigation", () => {
             await page.goto(currentPage.path);
             await expect(page).toHaveTitle(currentPage.title);
             await expect(page.locator(".links-bar")).toHaveCSS("height", "75px");
+            await expect(page.getByRole("link", { name: "Order", exact: true })).toHaveCount(0);
 
             for (const destination of destinations) {
                 const link = page.getByRole("link", { name: destination.name });

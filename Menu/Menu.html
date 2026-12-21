@@ -43,18 +43,15 @@
                     placeholder=" ">
                 <span class="menu-search-prompt" aria-hidden="true">Find Drink</span>
             </div>
-            <!-- Menu panel: contain the placeholder buttons and their separators. -->
+            <!-- Menu panel: contain the beverage buttons and their separators. -->
             <section class="menu-panel" aria-label="Menu items">
-                <!-- Scrollable list: show five rows at a time while retaining all six. -->
-                <div class="menu-items">
-                    <button class="menu-item" type="button">Placeholder 1</button>
-                    <button class="menu-item" type="button">Placeholder 2</button>
-                    <button class="menu-item" type="button">Placeholder 3</button>
-                    <button class="menu-item" type="button">Placeholder 4</button>
-                    <button class="menu-item" type="button">Placeholder 5</button>
-                    <button class="menu-item" type="button">Placeholder 6</button>
+                <!-- Scrollable list: show five rows at a time and load names from the beverage data. -->
+                <div class="menu-items" aria-busy="true">
+                    <p class="menu-list-status" role="status">Loading drinks...</p>
                 </div>
             </section>
+            <!-- Data note: credit the source below the menu component. -->
+            <p class="menu-footnote">Uses Starbucks™ Menu fetched from a GitHub Repository</p>
         </div>
         <!-- Beverage details window: reserve space for future menu-item information. -->
         <section class="menu-details-window" aria-label="Beverage details" aria-hidden="true">

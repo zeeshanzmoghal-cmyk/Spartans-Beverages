@@ -119,7 +119,7 @@ test("welcome animation stays inside the page without creating temporary scrolli
     expect(pageBounds.documentHeight).toBeLessThanOrEqual(pageBounds.viewportHeight);
 });
 
-test("menu panel preserves the content area's ratio and scrolls six placeholder rows", async ({ page }) => {
+test("menu panel preserves its layout and scrolls all unique beverage names", async ({ page }) => {
     const viewports = [
         { width: 320, height: 640 },
         { width: 618, height: 696 },
@@ -129,23 +129,40 @@ test("menu panel preserves the content area's ratio and scrolls six placeholder 
     for (const viewport of viewports) {
         await page.setViewportSize(viewport);
         await page.goto("/Menu/Menu.html");
+        await expect(page.locator(".menu-items")).toHaveAttribute("aria-busy", "false");
+        const beverageResponse = await page.request.get("/Menu/functions/data/starbucks.json");
+        expect(beverageResponse.ok()).toBeTruthy();
+        const beverageData = await beverageResponse.json();
+        const expectedNames = [...new Set(beverageData.beverages.map((beverage) => beverage.name))];
 
         const menuLayout = await page.evaluate(() => {
             const panel = document.querySelector(".menu-panel").getBoundingClientRect();
             const search = document.querySelector(".menu-search").getBoundingClientRect();
+            const content = document.querySelector(".menu-content").getBoundingClientRect();
+            const footnote = document.querySelector(".menu-footnote").getBoundingClientRect();
             const contentArea = document.querySelector(".menu-main").getBoundingClientRect();
             const list = document.querySelector(".menu-items");
             const listHeight = list.getBoundingClientRect().height;
             const panelCornerRadius = getComputedStyle(
                 document.querySelector(".menu-panel")
             ).borderBottomLeftRadius.split(" ").map((radius) => Number.parseFloat(radius));
-            const rows = [...document.querySelectorAll(".menu-item")].map((row) => ({
-                label: row.getAttribute("aria-label") || row.textContent.trim(),
-                height: row.getBoundingClientRect().height,
-                textFits: row.scrollWidth <= row.clientWidth,
-                borderLeftWidth: getComputedStyle(row).borderLeftWidth,
-                dividerWidth: getComputedStyle(row).borderBottomWidth
-            }));
+            const rows = [...document.querySelectorAll(".menu-item")].map((row) => {
+                const label = row.querySelector(".menu-item-label");
+                const rowBounds = row.getBoundingClientRect();
+                const labelBounds = label.getBoundingClientRect();
+
+                return {
+                    label: row.getAttribute("aria-label") || row.textContent.trim(),
+                    height: rowBounds.height,
+                    textFits: row.scrollWidth <= row.clientWidth
+                        && labelBounds.width <= row.clientWidth,
+                    lineCount: new Set([...label.querySelectorAll(".menu-item-character")]
+                        .map((character) => Math.round(character.getBoundingClientRect().top))).size,
+                    fontSize: getComputedStyle(label).fontSize,
+                    borderLeftWidth: getComputedStyle(row).borderLeftWidth,
+                    dividerWidth: getComputedStyle(row).borderBottomWidth
+                };
+            });
 
             return {
                 panelWidth: panel.width,
@@ -154,6 +171,8 @@ test("menu panel preserves the content area's ratio and scrolls six placeholder 
                 searchWidth: search.width,
                 searchHeight: search.height,
                 searchBottom: search.bottom,
+                contentBottom: content.bottom,
+                footnoteTop: footnote.top,
                 contentWidth: contentArea.width,
                 contentHeight: contentArea.height,
                 listHeight,
@@ -168,16 +187,14 @@ test("menu panel preserves the content area's ratio and scrolls six placeholder 
         expect(menuLayout.searchWidth).toBe(menuLayout.panelWidth);
         expect(menuLayout.searchHeight).toBeCloseTo(menuLayout.rows[0].height, 0);
         expect(menuLayout.searchBottom).toBe(menuLayout.panelTop);
-        expect(menuLayout.rows.map((row) => row.label)).toEqual([
-            "Placeholder 1",
-            "Placeholder 2",
-            "Placeholder 3",
-            "Placeholder 4",
-            "Placeholder 5",
-            "Placeholder 6"
-        ]);
+        expect(menuLayout.footnoteTop - menuLayout.contentBottom).toBe(15);
+        expect(menuLayout.rows.map((row) => row.label)).toEqual(expectedNames);
         expect(menuLayout.rows[0].height).toBeCloseTo(menuLayout.listHeight / 5, 0);
         expect(menuLayout.rows.every((row) => row.textFits)).toBe(true);
+        expect(new Set(menuLayout.rows.map((row) => row.fontSize)).size).toBe(1);
+        if (viewport.width >= 768) {
+            expect(menuLayout.rows.every((row) => row.lineCount === 1)).toBe(true);
+        }
         expect(menuLayout.panelCornerRadius).toHaveLength(2);
         expect(menuLayout.panelCornerRadius.every((radius) => radius > 0)).toBe(true);
         expect(menuLayout.panelCornerRadius[0]).not.toBe(menuLayout.panelCornerRadius[1]);
@@ -185,12 +202,12 @@ test("menu panel preserves the content area's ratio and scrolls six placeholder 
         expect(menuLayout.rows[0].dividerWidth).toBe("2px");
         expect(menuLayout.scrollHeight).toBeGreaterThan(menuLayout.listHeight);
 
-        const lastRow = page.getByRole("button", { name: "Placeholder 6" });
+        const lastRow = page.getByRole("button", { name: expectedNames[expectedNames.length - 1] });
         await lastRow.scrollIntoViewIfNeeded();
         await expect(lastRow).toBeVisible();
         await expect(page.locator(".menu-items")).not.toHaveJSProperty("scrollTop", 0);
 
-        const firstRow = page.getByRole("button", { name: "Placeholder 1" });
+        const firstRow = page.getByRole("button", { name: expectedNames[0] });
         await firstRow.hover();
         await expect(firstRow).toHaveCSS("color", "rgb(255, 255, 255)");
         await expect(firstRow).toHaveCSS("background-color", "rgb(0, 0, 0)");
@@ -203,8 +220,7 @@ test("menu search field shows its prompt and uses the specified highlight color"
     const search = page.getByRole("searchbox", { name: "Find Drink" });
     const prompt = page.locator(".menu-search-prompt");
     const searchContainer = page.locator(".menu-search");
-    await expect(prompt).toContainText("Find");
-    await expect(prompt).toContainText("Drink");
+    await expect(prompt).toHaveText("Find Drink");
     await expect(search).toHaveAttribute("placeholder", " ");
 
     await search.focus();
@@ -228,7 +244,10 @@ test("placeholder opens the detail window, and Escape or close restores the menu
     const menuMain = page.locator(".menu-main");
     const menuContent = page.locator(".menu-content");
     const search = page.getByRole("searchbox", { name: "Find Drink" });
-    const selectedItem = page.getByRole("button", { name: "Placeholder 1" });
+    const selectedItem = page.getByRole("button", {
+        name: "Banana Chocolate Smoothie",
+        exact: true
+    });
     const exitHint = page.getByRole("status");
     const detailsWindow = page.getByRole("region", { name: "Beverage details" });
     const closeButton = page.getByRole("button", { name: "Close beverage details" });
@@ -280,13 +299,14 @@ test("placeholder opens the detail window, and Escape or close restores the menu
 
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.reload();
-    await page.getByRole("button", { name: "Placeholder 2" }).click();
+    await page.getByRole("button", { name: "Brewed Coffee", exact: true }).click();
     await page.keyboard.press("Escape");
     await expect(page.locator(".menu-content")).toHaveJSProperty("inert", false);
 });
 
-test("menu prompt and placeholder text fade in sequentially within 750ms and respect reduced motion", async ({ page }) => {
+test("menu prompt and drink names fade in sequentially within 750ms and respect reduced motion", async ({ page }) => {
     await page.goto("/Menu/Menu.html");
+    await expect(page.locator(".menu-items")).toHaveAttribute("aria-busy", "false");
 
     const characterAnimation = await page.locator(
         ".menu-search-prompt-character, .menu-item-character"
@@ -302,7 +322,12 @@ test("menu prompt and placeholder text fade in sequentially within 750ms and res
         };
     });
 
-    expect(characterAnimation.characterCount).toBe(88);
+    const beverageResponse = await page.request.get("/Menu/functions/data/starbucks.json");
+    const beverageData = await beverageResponse.json();
+    const uniqueNames = [...new Set(beverageData.beverages.map((beverage) => beverage.name))];
+    const expectedCharacterCount = "Find Drink".length
+        + uniqueNames.reduce((total, name) => total + Array.from(name).length, 0);
+    expect(characterAnimation.characterCount).toBe(expectedCharacterCount);
     expect(characterAnimation.animationName).toBe("menu-item-character-fade-in");
 
     // Verify that character delays progress down the rows and keep the total under 750ms.
@@ -314,6 +339,7 @@ test("menu prompt and placeholder text fade in sequentially within 750ms and res
 
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.reload();
+    await expect(page.locator(".menu-items")).toHaveAttribute("aria-busy", "false");
 
     const reducedMotionStyle = await page.locator(
         ".menu-search-prompt-character, .menu-item-character"

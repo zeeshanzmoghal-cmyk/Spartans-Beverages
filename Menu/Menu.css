@@ -149,6 +149,17 @@
 .menu-content {
     /* Stack the search field flush above the menu panel as one centered component. */
     width: 50vw;
+    position: relative;
+}
+
+.menu-footnote {
+    /* Place the source note below the component without shifting it from center. */
+    position: absolute;
+    top: 100%;
+    width: 100%;
+    margin: 15px 0 0;
+    font-size: clamp(0.7rem, 1vw, 0.9rem);
+    text-align: center;
 }
 
 .menu-search {
@@ -243,11 +254,11 @@
 }
 
 .menu-search-prompt-character {
-    /* Continue the same 5ms character sequence used by the menu item labels. */
+    /* Use the shared delay calculated for the full list animation. */
     display: inline-block;
     opacity: 0;
     animation: menu-item-character-fade-in 300ms ease both;
-    animation-delay: calc(var(--character-index) * 5ms);
+    animation-delay: calc(var(--character-index) * var(--character-stagger));
 }
 
 .menu-panel {
@@ -262,7 +273,7 @@
 }
 
 .menu-items {
-    /* Make all six rows scrollable while keeping five row-heights visible. */
+    /* Make the beverage list scrollable while keeping five row-heights visible. */
     width: 100%;
     height: 100%;
     box-sizing: border-box;
@@ -270,6 +281,15 @@
     flex-direction: column;
     padding: 0 12px;
     overflow-y: auto;
+}
+
+.menu-list-status {
+    /* Show loading or data errors clearly within the list panel. */
+    flex: 1;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    text-align: center;
 }
 
 .menu-item {
@@ -287,11 +307,19 @@
     border: 0;
     border-bottom: 2px solid black;
     font-family: inherit;
-    font-size: clamp(1rem, min(6.5vw, calc(8vh - 6.32px)), 3.5rem);
+    font-size: clamp(0.7rem, 1.55vw, 1.35rem);
     line-height: 1;
     white-space: nowrap;
     cursor: pointer;
     transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.menu-item-label {
+    /* Keep a single font size while allowing names to wrap on narrow screens. */
+    width: 100%;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.05;
 }
 
 @media (max-width: 400px) {
@@ -325,11 +353,11 @@
 }
 
 .menu-item-character {
-    /* Fade each letter after the prompt; all 88 characters finish within 750ms. */
-    display: inline-block;
+    /* Keep characters inline so words can wrap while fading in sequence. */
+    display: inline;
     opacity: 0;
     animation: menu-item-character-fade-in 300ms ease both;
-    animation-delay: calc(var(--character-index) * 5ms);
+    animation-delay: calc(var(--character-index) * var(--character-stagger));
 }
 
 /* Fade in each character of the menu item label in sequence. */

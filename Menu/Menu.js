@@ -3,43 +3,35 @@ const menuMain = document.querySelector(".menu-main");
 const exitHint = document.querySelector(".menu-exit-hint");
 const detailsWindow = document.querySelector(".menu-details-window");
 const closeWindowButton = document.querySelector(".menu-window-close");
+const menuItems = menuContent?.querySelector(".menu-items");
 
-// Prepare the visible search prompt and menu labels for sequential fade-in.
-if (menuContent) {
+// Build animated character spans while retaining the complete accessible label.
+if (menuContent && menuItems) {
     let characterIndex = 0;
 
-    // Reuse one counter so text animates in top-to-bottom reading order.
-    const animateText = (element, text, characterClass) => {
+    // Use one stagger value so every character finishes within 750 milliseconds.
+    const animateText = (element, text, characterClass, characterStagger) => {
         const characters = Array.from(text);
         const characterSpans = characters.map((character) => {
-            // CSS uses this index to stagger each character by five milliseconds.
+            // CSS uses this index and shared stagger for the sequential reveal.
             const characterSpan = document.createElement("span");
             characterSpan.className = characterClass;
             characterSpan.setAttribute("aria-hidden", "true");
             characterSpan.style.setProperty("--character-index", characterIndex);
-            characterSpan.textContent = character === " " ? "\u00a0" : character;
+            characterSpan.style.setProperty("--character-stagger", `${characterStagger}ms`);
+            characterSpan.textContent = character === " " && characterClass === "menu-search-prompt-character"
+                ? "\u00a0"
+                : character;
             characterIndex += 1;
 
             return characterSpan;
         });
 
-        // Replace only visual characters; accessible button names remain intact.
+        // Replace only visual text, leaving the button's accessible name on the button.
         element.replaceChildren(...characterSpans);
     };
 
     const searchPrompt = menuContent.querySelector(".menu-search-prompt");
-    if (searchPrompt) {
-        // Animate the search prompt first, matching its position above the item list.
-        animateText(searchPrompt, searchPrompt.textContent, "menu-search-prompt-character");
-    }
-
-    // Continue the same character sequence through the menu rows.
-    menuContent.querySelectorAll(".menu-item").forEach((item) => {
-        const accessibleLabel = item.textContent.trim();
-        item.setAttribute("aria-label", accessibleLabel);
-        animateText(item, accessibleLabel, "menu-item-character");
-    });
-
     if (menuMain && exitHint && detailsWindow && closeWindowButton) {
         let selectedMenuItem = null;
 
@@ -112,4 +104,73 @@ if (menuContent) {
             }
         });
     }
+
+    // Load unique beverage names, preserving their order in the source data.
+    const loadBeverageNames = async () => {
+        const response = await fetch("functions/data/starbucks.json"); // NOTE: This does not work when you run index.html as a file in the browser; create a localhost server or deploy to a web server.
+        if (!response.ok) {
+            throw new Error(`Beverage data request failed with status ${response.status}.`);
+        }
+
+        const beverageData = await response.json();
+        if (!Array.isArray(beverageData.beverages)) {
+            throw new Error("Beverage data does not contain a beverages list.");
+        }
+
+        const names = beverageData.beverages.map((beverage) => {
+            if (typeof beverage.name !== "string" || beverage.name.trim() === "") {
+                throw new Error("Beverage data contains a record without a valid name.");
+            }
+
+            return beverage.name.trim();
+        });
+
+        return [...new Set(names)];
+    };
+
+    // Populate and animate all drink names after the dataset is ready.
+    loadBeverageNames()
+        .then((beverageNames) => {
+            const characterCount = Array.from(searchPrompt?.textContent || "").length
+                + beverageNames.reduce((total, name) => total + Array.from(name).length, 0);
+            const characterStagger = characterCount > 1 ? 450 / (characterCount - 1) : 0; // ms per character
+            const beverageButtons = beverageNames.map((name) => {
+                const button = document.createElement("button");
+                const label = document.createElement("span");
+                button.className = "menu-item";
+                button.type = "button";
+                button.setAttribute("aria-label", name);
+                label.className = "menu-item-label";
+                label.textContent = name;
+                button.append(label);
+                return button;
+            });
+
+            menuItems.replaceChildren(...beverageButtons);
+            menuItems.setAttribute("aria-busy", "false");
+
+            if (searchPrompt) {
+                animateText(
+                    searchPrompt,
+                    searchPrompt.textContent,
+                    "menu-search-prompt-character",
+                    characterStagger
+                );
+            }
+
+            // Continue the same animation sequence through all unique drink names.
+            menuItems.querySelectorAll(".menu-item").forEach((item) => {
+                const label = item.querySelector(".menu-item-label");
+                animateText(label, item.getAttribute("aria-label"), "menu-item-character", characterStagger);
+            });
+        })
+        .catch((error) => {
+            console.error("Unable to load menu beverage names.", error);
+            const errorMessage = document.createElement("p");
+            errorMessage.className = "menu-list-status";
+            errorMessage.setAttribute("role", "alert");
+            errorMessage.textContent = "Drinks could not be loaded.";
+            menuItems.replaceChildren(errorMessage);
+            menuItems.setAttribute("aria-busy", "false");
+        });
 }

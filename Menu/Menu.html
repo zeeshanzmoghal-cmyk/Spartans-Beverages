@@ -53,8 +53,12 @@
             <!-- Data note: credit the source below the menu component. -->
             <p class="menu-footnote">Uses Starbucks™ Menu fetched from a GitHub Repository</p>
         </div>
-        <!-- Beverage details window: reserve space for future menu-item information. -->
-        <section class="menu-details-window" aria-label="Beverage details" aria-hidden="true">
+        <!-- Beverage details window: show the selected drink with placeholder details. -->
+        <section
+            class="menu-details-window"
+            role="region"
+            aria-label="Beverage details"
+            aria-hidden="true">
             <button
                 class="menu-window-close"
                 type="button"
@@ -62,7 +66,35 @@
                 tabindex="-1">
                 ×
             </button>
-            <p class="menu-window-placeholder">Beverage details placeholder</p>
+            <p class="menu-details-eyebrow">BEVERAGE DETAILS</p>
+            <h2 class="menu-details-title">Beverage placeholder</h2>
+            <div class="menu-preparation-row">
+                <p><strong>Preparation:</strong> <span>Placeholder</span></p>
+                <p><strong>Calories:</strong> <span>Placeholder</span></p>
+            </div>
+            <h3 class="menu-nutrition-heading">Nutrition</h3>
+            <div class="menu-nutrition-grid">
+                <div class="menu-nutrition-item">
+                    <strong>Placeholder</strong>
+                    <span>Total fat</span>
+                </div>
+                <div class="menu-nutrition-item">
+                    <strong>Placeholder</strong>
+                    <span>Carbohydrates</span>
+                </div>
+                <div class="menu-nutrition-item">
+                    <strong>Placeholder</strong>
+                    <span>Sugars</span>
+                </div>
+                <div class="menu-nutrition-item">
+                    <strong>Placeholder</strong>
+                    <span>Protein</span>
+                </div>
+                <div class="menu-nutrition-item">
+                    <strong>Placeholder</strong>
+                    <span>Caffeine</span>
+                </div>
+            </div>
         </section>
         <!-- Exit hint: show how to restore the menu while the gray overlay is active. -->
         <p class="menu-exit-hint" role="status" aria-live="polite" aria-hidden="true">

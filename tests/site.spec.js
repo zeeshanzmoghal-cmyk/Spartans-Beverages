@@ -250,6 +250,7 @@ test("placeholder opens the detail window, and Escape or close restores the menu
     });
     const exitHint = page.getByRole("status");
     const detailsWindow = page.getByRole("region", { name: "Beverage details" });
+    const detailsTitle = detailsWindow.locator(".menu-details-title");
     const closeButton = page.getByRole("button", { name: "Close beverage details" });
 
     await selectedItem.click();
@@ -260,7 +261,13 @@ test("placeholder opens the detail window, and Escape or close restores the menu
     await expect(exitHint).toHaveText("Press esc to exit");
     await expect(exitHint).toHaveCSS("opacity", "1");
     await expect(detailsWindow).toBeVisible();
-    await expect(detailsWindow).toContainText("Beverage details placeholder");
+    await expect(detailsWindow.locator(".menu-details-eyebrow")).toHaveText("BEVERAGE DETAILS");
+    await expect(detailsTitle).toHaveText("Banana Chocolate Smoothie");
+    await expect(detailsWindow.locator(".menu-preparation-row")).toContainText("Preparation:");
+    await expect(detailsWindow.locator(".menu-preparation-row")).toContainText("Calories:");
+    await expect(detailsWindow.locator(".menu-preparation-row").locator("p")).toHaveCount(2);
+    await expect(detailsWindow.locator(".menu-nutrition-item")).toHaveCount(5);
+    await expect(detailsWindow).not.toContainText("Example values from one matching JSON record");
     await expect(closeButton).toBeFocused();
     const overlayColor = await menuMain.evaluate((element) =>
         getComputedStyle(element, "::after").backgroundColor
@@ -296,6 +303,10 @@ test("placeholder opens the detail window, and Escape or close restores the menu
     await expect(menuContent).toHaveJSProperty("inert", false);
     await expect(detailsWindow).toBeHidden();
     await expect(selectedItem).toBeFocused();
+
+    const secondItem = page.getByRole("button", { name: "Caffè Latte", exact: true });
+    await secondItem.click();
+    await expect(detailsTitle).toHaveText("Caffè Latte");
 
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.reload();

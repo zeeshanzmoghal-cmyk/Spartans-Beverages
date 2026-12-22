@@ -1,7 +1,9 @@
+// All the constants are used to reference the menu elements in the DOM.
 const menuContent = document.querySelector(".menu-content");
 const menuMain = document.querySelector(".menu-main");
 const exitHint = document.querySelector(".menu-exit-hint");
 const detailsWindow = document.querySelector(".menu-details-window");
+const detailsTitle = detailsWindow?.querySelector(".menu-details-title");
 const closeWindowButton = document.querySelector(".menu-window-close");
 const menuItems = menuContent?.querySelector(".menu-items");
 
@@ -31,8 +33,8 @@ if (menuContent && menuItems) {
         element.replaceChildren(...characterSpans);
     };
 
-    const searchPrompt = menuContent.querySelector(".menu-search-prompt");
-    if (menuMain && exitHint && detailsWindow && closeWindowButton) {
+    const searchPrompt = menuContent.querySelector(".menu-search-prompt"); // NOTE: This is the only element that has a text prompt to animate, so it is safe to assume it exists.
+    if (menuMain && exitHint && detailsWindow && detailsTitle && closeWindowButton) {
         let selectedMenuItem = null;
 
         // Restore interaction after the gray layer finishes fading out.
@@ -94,7 +96,8 @@ if (menuContent && menuItems) {
         menuContent.addEventListener("click", (event) => {
             const selectedItem = event.target.closest(".menu-item");
             if (selectedItem && !menuMain.classList.contains("is-restoring")) {
-                selectedMenuItem = selectedItem;
+                selectedMenuItem = selectedItem; // Save the selected item to restore focus later.
+                detailsTitle.textContent = selectedItem.getAttribute("aria-label");
                 menuMain.classList.add("is-dimmed");
                 menuContent.inert = true;
                 exitHint.setAttribute("aria-hidden", "false");
@@ -112,11 +115,13 @@ if (menuContent && menuItems) {
             throw new Error(`Beverage data request failed with status ${response.status}.`);
         }
 
+        // Parse the JSON response and validate its structure.
         const beverageData = await response.json();
         if (!Array.isArray(beverageData.beverages)) {
             throw new Error("Beverage data does not contain a beverages list.");
         }
 
+        // Extract and validate beverage names, ensuring they are non-empty strings.
         const names = beverageData.beverages.map((beverage) => {
             if (typeof beverage.name !== "string" || beverage.name.trim() === "") {
                 throw new Error("Beverage data contains a record without a valid name.");
@@ -146,9 +151,10 @@ if (menuContent && menuItems) {
                 return button;
             });
 
-            menuItems.replaceChildren(...beverageButtons);
-            menuItems.setAttribute("aria-busy", "false");
+            menuItems.replaceChildren(...beverageButtons); // Replace the loading message with the actual menu items.
+            menuItems.setAttribute("aria-busy", "false"); // Mark the menu items as ready for interaction.
 
+            // Animate the search prompt text first, then animate each menu item label in order.
             if (searchPrompt) {
                 animateText(
                     searchPrompt,
@@ -164,6 +170,7 @@ if (menuContent && menuItems) {
                 animateText(label, item.getAttribute("aria-label"), "menu-item-character", characterStagger);
             });
         })
+        // Handle any errors that occur during the fetch or data processing.
         .catch((error) => {
             console.error("Unable to load menu beverage names.", error);
             const errorMessage = document.createElement("p");

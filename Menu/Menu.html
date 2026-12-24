@@ -66,35 +66,62 @@
                 tabindex="-1">
                 ×
             </button>
-            <p class="menu-details-eyebrow">BEVERAGE DETAILS</p>
-            <h2 class="menu-details-title">Beverage placeholder</h2>
-            <div class="menu-preparation-row">
-                <p><strong>Preparation:</strong> <span>Placeholder</span></p>
-                <p><strong>Calories:</strong> <span>Placeholder</span></p>
+            <div class="menu-details-content">
+                <p class="menu-details-eyebrow">BEVERAGE DETAILS</p>
+                <h2 class="menu-details-title">Beverage placeholder</h2>
+                <div class="menu-preparation-row">
+                    <p><strong>Preparation:</strong> <span>Placeholder</span></p>
+                    <p><strong>Calories:</strong> <span>Placeholder</span></p>
+                </div>
+                <h3 class="menu-nutrition-heading">Nutrition</h3>
+                <div class="menu-nutrition-grid">
+                    <div class="menu-nutrition-item">
+                        <strong>Placeholder</strong>
+                        <span>Total fat</span>
+                    </div>
+                    <div class="menu-nutrition-item">
+                        <strong>Placeholder</strong>
+                        <span>Carbohydrates</span>
+                    </div>
+                    <div class="menu-nutrition-item">
+                        <strong>Placeholder</strong>
+                        <span>Sugars</span>
+                    </div>
+                    <div class="menu-nutrition-item">
+                        <strong>Placeholder</strong>
+                        <span>Protein</span>
+                    </div>
+                    <div class="menu-nutrition-item">
+                        <strong>Placeholder</strong>
+                        <span>Caffeine</span>
+                    </div>
+                </div>
             </div>
-            <h3 class="menu-nutrition-heading">Nutrition</h3>
-            <div class="menu-nutrition-grid">
-                <div class="menu-nutrition-item">
-                    <strong>Placeholder</strong>
-                    <span>Total fat</span>
+            <!-- Order control: show the future action without connecting an ordering flow yet. -->
+            <footer class="menu-details-footer">
+                <!-- Size selector: keep the current size beside the inactive Order button. -->
+                <div class="menu-size-picker">
+                    <button
+                        class="menu-size-trigger"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="menu-size-options">
+                        Size: Medium
+                    </button>
+                    <div
+                        class="menu-size-options"
+                        id="menu-size-options"
+                        role="group"
+                        aria-label="Drink size options"
+                        hidden>
+                        <button class="menu-size-option" type="button" aria-pressed="false">Size: Small</button>
+                        <button class="menu-size-option" type="button" aria-pressed="true">Size: Medium</button>
+                        <button class="menu-size-option" type="button" aria-pressed="false">Size: Large</button>
+                    </div>
                 </div>
-                <div class="menu-nutrition-item">
-                    <strong>Placeholder</strong>
-                    <span>Carbohydrates</span>
-                </div>
-                <div class="menu-nutrition-item">
-                    <strong>Placeholder</strong>
-                    <span>Sugars</span>
-                </div>
-                <div class="menu-nutrition-item">
-                    <strong>Placeholder</strong>
-                    <span>Protein</span>
-                </div>
-                <div class="menu-nutrition-item">
-                    <strong>Placeholder</strong>
-                    <span>Caffeine</span>
-                </div>
-            </div>
+                <button class="menu-order-button" type="button">Order</button>
+            </footer>
+            <div class="menu-details-bottom-space" aria-hidden="true"></div>
         </section>
         <!-- Exit hint: show how to restore the menu while the gray overlay is active. -->
         <p class="menu-exit-hint" role="status" aria-live="polite" aria-hidden="true">

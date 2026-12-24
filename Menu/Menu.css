@@ -35,13 +35,16 @@
 }
 
 .menu-details-window {
-    /* Keep a clear white panel 50px inside the edges of the menu area. */
+    /* Center the white panel with even spacing inside the menu area. */
     position: absolute;
     z-index: 3;
-    inset: 25px 50px 50px;
+    inset: 50px;
+    display: flex;
+    flex-direction: column;
     box-sizing: border-box;
     overflow-y: auto;
     padding: clamp(20px, 4vw, 44px);
+    padding-bottom: 0;
     background-color: white;
     border: 2px solid black;
     border-radius: 25px;
@@ -50,6 +53,15 @@
     transform: scale(0.98);
     pointer-events: none;
     transition: opacity 700ms ease, transform 700ms ease, visibility 0s linear 700ms;
+}
+
+/* Allocate most flexible space above the footer and leave one quarter below it. */
+.menu-details-content {
+    flex: 3 0 auto;
+}
+
+.menu-details-bottom-space {
+    flex: 1 0 0;
 }
 
 /* Keep the details window scrollable while keeping the content centered. */
@@ -115,6 +127,110 @@
 .menu-nutrition-item span {
     color: #444;
     font-size: 0.9rem;
+}
+
+/* Keep the details window footer controls centered and spaced evenly. */
+.menu-details-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #777;
+}
+
+/* Keep the details window footer controls the same height and type size. */
+.menu-size-picker {
+    position: relative;
+}
+
+/* Keep the details window footer controls the same height and type size. */
+.menu-size-trigger,
+.menu-order-button {
+    /* Keep both footer controls the same height, type size, and rounded style. */
+    height: 49px;
+    box-sizing: border-box;
+    padding: 8px 24px;
+    color: black;
+    background-color: #e4aea0;
+    border: 2px solid black;
+    border-radius: 9999px;
+    font: inherit;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+/* Keep the details window footer controls the same height and type size. */
+.menu-size-trigger {
+    min-width: 140px;
+    white-space: nowrap;
+}
+
+/* Keep the details window footer controls the same height and type size. */
+.menu-order-button {
+    min-width: 140px;
+}
+
+/* Use the project's quick inverse-color highlight on hover or keyboard focus. */
+.menu-size-trigger:hover,
+.menu-size-trigger:focus-visible,
+.menu-order-button:hover,
+.menu-order-button:focus-visible {
+    color: #e4aea0;
+    background-color: black;
+    border-color: #e4aea0;
+}
+
+.menu-size-options {
+    /* Center the compact options panel above the trigger. */
+    position: absolute;
+    z-index: 1;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    min-width: 100%;
+    box-sizing: border-box;
+    padding: 8px 8px 0;
+    background-color: white;
+    border: 2px solid black;
+    border-radius: 20px;
+    transform: translateX(-50%);
+}
+
+/* Hide the size options when the menu is dimmed or restoring. */
+.menu-size-options[hidden] {
+    display: none;
+}
+
+/* Keep the details window footer controls the same height and type size. */
+.menu-size-option {
+    width: 100%;
+    padding: 8px 12px;
+    color: black;
+    background-color: white;
+    border: 0;
+    border-bottom: 2px solid black;
+    font: inherit;
+    font-size: 1.25rem;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 120ms ease, background-color 120ms ease;
+}
+
+/* Remove the bottom border from the last size option to avoid a double border with the options panel. */
+.menu-size-option:last-child {
+    border-bottom: 0;
+}
+
+/* Use the project's quick inverse-color highlight on hover, keyboard focus, or when pressed. */
+.menu-size-option:hover,
+.menu-size-option:focus-visible,
+.menu-size-option[aria-pressed="true"] {
+    color: white;
+    background-color: black;
 }
 
 /* Show the details window when the menu is dimmed or restoring. */

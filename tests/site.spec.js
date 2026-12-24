@@ -252,6 +252,9 @@ test("placeholder opens the detail window, and Escape or close restores the menu
     const detailsWindow = page.getByRole("region", { name: "Beverage details" });
     const detailsTitle = detailsWindow.locator(".menu-details-title");
     const closeButton = page.getByRole("button", { name: "Close beverage details" });
+    const sizeTrigger = detailsWindow.locator(".menu-size-trigger");
+    const sizeOptions = detailsWindow.getByRole("group", { name: "Drink size options" });
+    const orderButton = detailsWindow.getByRole("button", { name: "Order", exact: true });
 
     await selectedItem.click();
 
@@ -268,7 +271,50 @@ test("placeholder opens the detail window, and Escape or close restores the menu
     await expect(detailsWindow.locator(".menu-preparation-row").locator("p")).toHaveCount(2);
     await expect(detailsWindow.locator(".menu-nutrition-item")).toHaveCount(5);
     await expect(detailsWindow).not.toContainText("Example values from one matching JSON record");
+    await expect(sizeTrigger).toBeVisible();
+    await expect(sizeTrigger).toHaveCSS("font-size", await orderButton.evaluate((button) =>
+        getComputedStyle(button).fontSize
+    ));
+    const sizeTriggerBounds = await sizeTrigger.boundingBox();
+    const orderButtonBounds = await orderButton.boundingBox();
+    expect(sizeTriggerBounds.height).toBe(orderButtonBounds.height);
+    await expect(sizeOptions).toBeHidden();
+    await expect(orderButton).toBeVisible();
+    await expect(orderButton).toBeEnabled();
+    await expect(orderButton).toHaveCSS("background-color", "rgb(228, 174, 160)");
     await expect(closeButton).toBeFocused();
+    await sizeTrigger.click();
+    await expect(sizeOptions).toBeVisible();
+    const sizeOptionsBounds = await sizeOptions.boundingBox();
+    const lastSizeOptionBounds = await sizeOptions.locator(".menu-size-option").last().boundingBox();
+    expect(sizeOptionsBounds.y + sizeOptionsBounds.height).toBeLessThan(sizeTriggerBounds.y);
+    expect(sizeTriggerBounds.y - sizeOptionsBounds.y - sizeOptionsBounds.height).toBeCloseTo(8, 0);
+    expect(Math.abs(
+        sizeOptionsBounds.x + sizeOptionsBounds.width / 2
+        - sizeTriggerBounds.x - sizeTriggerBounds.width / 2
+    )).toBeLessThan(1);
+    expect(sizeOptionsBounds.y + sizeOptionsBounds.height - lastSizeOptionBounds.y - lastSizeOptionBounds.height)
+        .toBe(2);
+    await sizeOptions.getByRole("button", { name: "Size: Small" }).click();
+    await expect(sizeTrigger).toHaveText("Size: Small");
+    await sizeTrigger.click();
+    await sizeOptions.getByRole("button", { name: "Size: Medium" }).click();
+    await expect(sizeTrigger).toHaveText("Size: Medium");
+    await sizeTrigger.click();
+    await sizeOptions.getByRole("button", { name: "Size: Large" }).click();
+    await expect(sizeTrigger).toHaveText("Size: Large");
+    await orderButton.hover();
+    await expect(orderButton).toHaveCSS("background-color", "rgb(0, 0, 0)");
+    await orderButton.click();
+    await expect(detailsWindow).toBeVisible();
+    await expect(menuMain).toHaveClass(/is-dimmed/);
+    await sizeTrigger.click();
+    await expect(sizeOptions).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(sizeOptions).toBeHidden();
+    await expect(detailsWindow).toBeVisible();
+    await expect(menuMain).toHaveClass(/is-dimmed/);
+    await expect(sizeTrigger).toHaveText("Size: Large");
     const overlayColor = await menuMain.evaluate((element) =>
         getComputedStyle(element, "::after").backgroundColor
     );
@@ -279,10 +325,29 @@ test("placeholder opens the detail window, and Escape or close restores the menu
     expect(getSeconds(transitionDuration)).toBeLessThanOrEqual(0.75);
     const windowBounds = await detailsWindow.boundingBox();
     const mainBounds = await menuMain.boundingBox();
+    const spacingBounds = await detailsWindow.evaluate((element) => {
+        const styles = getComputedStyle(element);
+        const content = element.querySelector(".menu-details-content");
+        const nutritionGrid = element.querySelector(".menu-nutrition-grid");
+        const spacer = element.querySelector(".menu-details-bottom-space");
+        const contentBounds = content.getBoundingClientRect();
+        const nutritionBounds = nutritionGrid.getBoundingClientRect();
+        const spacerBounds = spacer.getBoundingClientRect();
+        return {
+            bottomPadding: parseFloat(styles.paddingBottom),
+            spaceAboveFooter: contentBounds.bottom - nutritionBounds.bottom,
+            spaceBelowFooter: spacerBounds.height,
+            gapToPopupBottom: element.getBoundingClientRect().bottom
+                - element.querySelector(".menu-details-footer").getBoundingClientRect().bottom
+        };
+    });
     expect(windowBounds.x - mainBounds.x).toBe(50);
-    expect(windowBounds.y - mainBounds.y).toBe(25);
+    expect(windowBounds.y - mainBounds.y).toBe(50);
     expect(mainBounds.x + mainBounds.width - windowBounds.x - windowBounds.width).toBe(50);
     expect(mainBounds.y + mainBounds.height - windowBounds.y - windowBounds.height).toBe(50);
+    expect(spacingBounds.bottomPadding).toBe(0);
+    expect(spacingBounds.spaceAboveFooter).toBeCloseTo(spacingBounds.spaceBelowFooter * 3, 0);
+    expect(spacingBounds.gapToPopupBottom).toBeCloseTo(spacingBounds.spaceBelowFooter + 2, 0);
     const searchIsInInertContent = await search.evaluate((element) =>
         Boolean(element.closest(".menu-content[inert]"))
     );
@@ -307,6 +372,7 @@ test("placeholder opens the detail window, and Escape or close restores the menu
     const secondItem = page.getByRole("button", { name: "Caffè Latte", exact: true });
     await secondItem.click();
     await expect(detailsTitle).toHaveText("Caffè Latte");
+    await expect(sizeTrigger).toHaveText("Size: Medium");
 
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.reload();

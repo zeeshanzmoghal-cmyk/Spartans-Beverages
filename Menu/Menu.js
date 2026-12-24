@@ -5,6 +5,9 @@ const exitHint = document.querySelector(".menu-exit-hint");
 const detailsWindow = document.querySelector(".menu-details-window");
 const detailsTitle = detailsWindow?.querySelector(".menu-details-title");
 const closeWindowButton = document.querySelector(".menu-window-close");
+const sizePicker = detailsWindow?.querySelector(".menu-size-picker");
+const sizeTrigger = sizePicker?.querySelector(".menu-size-trigger");
+const sizeOptions = sizePicker?.querySelector(".menu-size-options");
 const menuItems = menuContent?.querySelector(".menu-items");
 
 // Build animated character spans while retaining the complete accessible label.
@@ -34,8 +37,23 @@ if (menuContent && menuItems) {
     };
 
     const searchPrompt = menuContent.querySelector(".menu-search-prompt"); // NOTE: This is the only element that has a text prompt to animate, so it is safe to assume it exists.
-    if (menuMain && exitHint && detailsWindow && detailsTitle && closeWindowButton) {
+    if (
+        menuMain &&
+        exitHint &&
+        detailsWindow &&
+        detailsTitle &&
+        closeWindowButton &&
+        sizePicker &&
+        sizeTrigger &&
+        sizeOptions
+    ) {
         let selectedMenuItem = null;
+
+        // Keep the size options and trigger's accessible state in sync.
+        const setSizeOptionsOpen = (isOpen) => {
+            sizeOptions.hidden = !isOpen;
+            sizeTrigger.setAttribute("aria-expanded", String(isOpen));
+        };
 
         // Restore interaction after the gray layer finishes fading out.
         const finishRestore = () => {
@@ -86,7 +104,37 @@ if (menuContent && menuItems) {
             }
 
             event.preventDefault();
+            if (!sizeOptions.hidden) {
+                setSizeOptionsOpen(false);
+                sizeTrigger.focus();
+                return;
+            }
+
             startRestore();
+        });
+
+        // Open the size choices on click and close them when focus leaves the picker.
+        sizeTrigger.addEventListener("click", () => {
+            setSizeOptionsOpen(sizeOptions.hidden);
+        });
+
+        // Close the size choices when focus leaves the picker, but not when moving between the trigger and options.
+        sizePicker.addEventListener("focusout", (event) => {
+            if (!sizePicker.contains(event.relatedTarget)) {
+                setSizeOptionsOpen(false);
+            }
+        });
+
+        // Update the trigger text and aria-pressed state when a size option is selected.
+        sizeOptions.querySelectorAll(".menu-size-option").forEach((option) => {
+            option.addEventListener("click", () => {
+                sizeTrigger.textContent = option.textContent;
+                sizeOptions.querySelectorAll(".menu-size-option").forEach((sizeOption) => {
+                    sizeOption.setAttribute("aria-pressed", String(sizeOption === option));
+                });
+                setSizeOptionsOpen(false); // Close the size options after selection.
+                sizeTrigger.focus();
+            });
         });
 
         // Let the close button use the same restore behavior as Escape.
@@ -98,6 +146,14 @@ if (menuContent && menuItems) {
             if (selectedItem && !menuMain.classList.contains("is-restoring")) {
                 selectedMenuItem = selectedItem; // Save the selected item to restore focus later.
                 detailsTitle.textContent = selectedItem.getAttribute("aria-label");
+                sizeTrigger.textContent = "Size: Medium";
+                sizeOptions.querySelectorAll(".menu-size-option").forEach((option) => {
+                    option.setAttribute(
+                        "aria-pressed",
+                        String(option.textContent === "Size: Medium")
+                    );
+                });
+                setSizeOptionsOpen(false);
                 menuMain.classList.add("is-dimmed");
                 menuContent.inert = true;
                 exitHint.setAttribute("aria-hidden", "false");

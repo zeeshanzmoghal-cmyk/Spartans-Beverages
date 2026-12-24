@@ -57,11 +57,59 @@
 
 /* Allocate most flexible space above the footer and leave one quarter below it. */
 .menu-details-content {
+    display: flex;
+    flex-direction: column;
     flex: 3 0 auto;
+}
+
+.menu-details-body {
+    position: relative;
+    flex: 1 0 auto;
 }
 
 .menu-details-bottom-space {
     flex: 1 0 0;
+}
+
+/* Transition the order items and footer out of view when the menu is dimmed or restoring. */
+.menu-details-order-items {
+    transition: opacity 200ms ease, transform 200ms ease;
+}
+
+/* Transition the order items and footer out of view when the order is placed. */
+.menu-details-window.is-ordered .menu-details-order-items,
+.menu-details-window.is-ordered .menu-details-footer {
+    opacity: 0;
+    transform: translateX(-40px);
+    pointer-events: none;
+}
+
+/* Transition the order items and footer back into view when the menu is restored. */
+.menu-details-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #777;
+    transition: opacity 200ms ease, transform 200ms ease;
+}
+
+/* Transition the items and footer out of view when the menu is dimmed or restoring. */
+.menu-order-confirmation {
+    position: absolute;
+    inset: 50% 0 auto;
+    transform: translateY(-50%);
+    margin: 0;
+    color: #16833b;
+    font-size: clamp(1rem, 2.5vw, 2rem);
+    text-align: center;
+}
+
+/* Hide the order window when the menu is dimmed or restoring. */
+.menu-order-confirmation[hidden] {
+    display: none;
 }
 
 /* Keep the details window scrollable while keeping the content centered. */
@@ -127,17 +175,6 @@
 .menu-nutrition-item span {
     color: #444;
     font-size: 0.9rem;
-}
-
-/* Keep the details window footer controls centered and spaced evenly. */
-.menu-details-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-top: 24px;
-    padding-top: 18px;
-    border-top: 1px solid #777;
 }
 
 /* Keep the details window footer controls the same height and type size. */
@@ -542,6 +579,13 @@
     animation-delay: calc(var(--character-index) * var(--character-stagger));
 }
 
+.menu-order-confirmation-character {
+    display: inline;
+    opacity: 0;
+    animation: menu-item-character-fade-in 300ms ease both;
+    animation-delay: calc(200ms + var(--character-index) * var(--character-stagger));
+}
+
 /* Fade in each character of the menu item label in sequence. */
 @keyframes menu-item-character-fade-in {
     to {
@@ -550,9 +594,20 @@
 }
 /* Disable the fade-in animation for users who prefer reduced motion. */
 @media (prefers-reduced-motion: reduce) {
+    .menu-details-order-items,
+    .menu-details-footer,
     .menu-item-character,
-    .menu-search-prompt-character {
+    .menu-search-prompt-character,
+    .menu-order-confirmation-character {
         opacity: 1;
         animation: none;
+    }
+
+    .menu-details-order-items {
+        transition-duration: 0s;
+    }
+
+    .menu-details-footer {
+        transition-duration: 0s;
     }
 }

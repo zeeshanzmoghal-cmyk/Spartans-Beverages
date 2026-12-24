@@ -251,9 +251,15 @@ test("placeholder opens the detail window, and Escape or close restores the menu
     const exitHint = page.getByRole("status");
     const detailsWindow = page.getByRole("region", { name: "Beverage details" });
     const detailsTitle = detailsWindow.locator(".menu-details-title");
+    const preparationValue = detailsWindow.locator(".menu-preparation-row p").nth(0).locator("span");
+    const caloriesValue = detailsWindow.locator(".menu-preparation-row p").nth(1).locator("span");
+    const nutritionValues = detailsWindow.locator(".menu-nutrition-item strong");
     const closeButton = page.getByRole("button", { name: "Close beverage details" });
     const sizeTrigger = detailsWindow.locator(".menu-size-trigger");
     const sizeOptions = detailsWindow.getByRole("group", { name: "Drink size options" });
+    const orderItems = detailsWindow.locator(".menu-details-order-items");
+    const orderConfirmation = detailsWindow.locator(".menu-order-confirmation");
+    const orderFooter = detailsWindow.locator(".menu-details-footer");
     const orderButton = detailsWindow.getByRole("button", { name: "Order", exact: true });
 
     await selectedItem.click();
@@ -270,6 +276,9 @@ test("placeholder opens the detail window, and Escape or close restores the menu
     await expect(detailsWindow.locator(".menu-preparation-row")).toContainText("Calories:");
     await expect(detailsWindow.locator(".menu-preparation-row").locator("p")).toHaveCount(2);
     await expect(detailsWindow.locator(".menu-nutrition-item")).toHaveCount(5);
+    await expect(preparationValue).toHaveText("2% Milk");
+    await expect(caloriesValue).toHaveText("300");
+    await expect(nutritionValues).toHaveText(["5 g", "160 g", "34 g", "20 g", "15 mg"]);
     await expect(detailsWindow).not.toContainText("Example values from one matching JSON record");
     await expect(sizeTrigger).toBeVisible();
     await expect(sizeTrigger).toHaveCSS("font-size", await orderButton.evaluate((button) =>
@@ -305,7 +314,6 @@ test("placeholder opens the detail window, and Escape or close restores the menu
     await expect(sizeTrigger).toHaveText("Size: Large");
     await orderButton.hover();
     await expect(orderButton).toHaveCSS("background-color", "rgb(0, 0, 0)");
-    await orderButton.click();
     await expect(detailsWindow).toBeVisible();
     await expect(menuMain).toHaveClass(/is-dimmed/);
     await sizeTrigger.click();
@@ -373,6 +381,60 @@ test("placeholder opens the detail window, and Escape or close restores the menu
     await secondItem.click();
     await expect(detailsTitle).toHaveText("Caffè Latte");
     await expect(sizeTrigger).toHaveText("Size: Medium");
+    await expect(preparationValue).toHaveText("2% Milk");
+    await expect(caloriesValue).toHaveText("190");
+    await sizeTrigger.click();
+    await sizeOptions.getByRole("button", { name: "Size: Small" }).click();
+    await expect(caloriesValue).toHaveText("100");
+    await sizeTrigger.click();
+    await sizeOptions.getByRole("button", { name: "Size: Large" }).click();
+    await expect(caloriesValue).toHaveText("240");
+    const orderItemsStart = await orderItems.boundingBox();
+    const orderFooterStart = await orderFooter.boundingBox();
+    await orderButton.click();
+    await expect(detailsTitle).toHaveText("Caffè Latte");
+    await expect(orderConfirmation).toBeVisible();
+    await expect(orderConfirmation).toHaveText("Thx for checking out the mockup ;)");
+    await expect(orderConfirmation).toHaveCSS("color", "rgb(22, 131, 59)");
+    await expect(orderItems).toHaveJSProperty("inert", true);
+    await expect(orderFooter).toHaveJSProperty("inert", true);
+    await expect(orderItems).toHaveCSS("opacity", "0");
+    await expect(orderFooter).toHaveCSS("opacity", "0");
+    expect((await orderItems.boundingBox()).x).toBeLessThan(orderItemsStart.x);
+    expect((await orderFooter.boundingBox()).x).toBeLessThan(orderFooterStart.x);
+    const confirmationLineCount = await orderConfirmation.locator("span").evaluateAll((characters) =>
+        new Set(characters.map((character) =>
+            Math.round(character.getBoundingClientRect().top)
+        )).size
+    );
+    expect(confirmationLineCount).toBe(1);
+
+    const confirmationTiming = await orderConfirmation.locator("span").evaluateAll((characters) => {
+        const lastCharacter = getComputedStyle(characters[characters.length - 1]);
+        const toMilliseconds = (time) => time.endsWith("ms")
+            ? parseFloat(time)
+            : parseFloat(time) * 1000;
+        return {
+            firstDelay: toMilliseconds(getComputedStyle(characters[0]).animationDelay),
+            lastDelay: toMilliseconds(lastCharacter.animationDelay),
+            duration: toMilliseconds(lastCharacter.animationDuration)
+        };
+    });
+    expect(confirmationTiming.firstDelay).toBe(200);
+    expect(confirmationTiming.lastDelay + confirmationTiming.duration).toBeLessThanOrEqual(1000);
+    await expect(orderConfirmation.locator("span").last()).toHaveCSS("opacity", "1");
+    await page.keyboard.press("Escape");
+    await expect(detailsWindow).toBeHidden();
+    await expect(menuContent).toHaveJSProperty("inert", false);
+
+    await secondItem.click();
+    await expect(detailsTitle).toHaveText("Caffè Latte");
+    await expect(sizeTrigger).toHaveText("Size: Medium");
+    await expect(caloriesValue).toHaveText("190");
+    await expect(orderItems).toHaveJSProperty("inert", false);
+    await expect(orderFooter).toHaveJSProperty("inert", false);
+    await expect(orderConfirmation).toBeHidden();
+    await expect(orderItems).toHaveCSS("opacity", "1");
 
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.reload();

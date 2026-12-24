@@ -8,11 +8,28 @@ const closeWindowButton = document.querySelector(".menu-window-close");
 const sizePicker = detailsWindow?.querySelector(".menu-size-picker");
 const sizeTrigger = sizePicker?.querySelector(".menu-size-trigger");
 const sizeOptions = sizePicker?.querySelector(".menu-size-options");
+const orderItems = detailsWindow?.querySelector(".menu-details-order-items");
+const orderEvent = detailsWindow?.querySelector(".menu-order-confirmation");
+const orderButton = detailsWindow?.querySelector(".menu-order-button");
+const orderFooter = detailsWindow?.querySelector(".menu-details-footer");
+const preparationValue = detailsWindow?.querySelector(".menu-preparation-row p:first-child span");
+const caloriesValue = detailsWindow?.querySelector(".menu-preparation-row p:last-child span");
+const nutritionValues = detailsWindow
+    ? Array.from(detailsWindow.querySelectorAll(".menu-nutrition-item strong"))
+    : [];
 const menuItems = menuContent?.querySelector(".menu-items");
 
 // Build animated character spans while retaining the complete accessible label.
 if (menuContent && menuItems) {
     let characterIndex = 0;
+    let beverageRecords = [];
+    // Translate the popup's generic size labels to the source data's serving sizes.
+    const sourceSizeOrder = ["Short", "Tall", "Grande", "Venti"];
+    const displayToSourceSize = {
+        Small: "Short",
+        Medium: "Grande",
+        Large: "Venti"
+    };
 
     // Use one stagger value so every character finishes within 750 milliseconds.
     const animateText = (element, text, characterClass, characterStagger) => {
@@ -37,6 +54,7 @@ if (menuContent && menuItems) {
     };
 
     const searchPrompt = menuContent.querySelector(".menu-search-prompt"); // NOTE: This is the only element that has a text prompt to animate, so it is safe to assume it exists.
+    // The following code block ensures that all necessary elements are present before proceeding with the menu functionality.
     if (
         menuMain &&
         exitHint &&
@@ -45,9 +63,76 @@ if (menuContent && menuItems) {
         closeWindowButton &&
         sizePicker &&
         sizeTrigger &&
-        sizeOptions
+        sizeOptions &&
+        orderItems &&
+        orderEvent &&
+        orderButton &&
+        orderFooter &&
+        preparationValue &&
+        caloriesValue &&
+        nutritionValues.length === 5
     ) {
         let selectedMenuItem = null;
+
+        // Match explicit preparation sizes or map repeated preparation rows by source order.
+        const findBeverageRecord = (name, requestedSize) => {
+            const matchingRecords = beverageRecords.filter((record) => record.name === name);
+            const recordsByPreparation = new Map(); // Map preparation text to an array of records with that preparation.
+            matchingRecords.forEach((record) => {
+                const group = recordsByPreparation.get(record.preparation) || []; // Get the existing group for this preparation text, or create a new one if it doesn't exist.
+                group.push(record); // Add the record to the group for its preparation text.
+                recordsByPreparation.set(record.preparation, group);
+            });
+
+            // Map each record to its size, either from the explicit preparation text or by source order if there are multiple records with the same preparation.
+            const sizeByRecord = new Map();
+            recordsByPreparation.forEach((records, preparation) => {
+                const explicitSize = preparation.match(/^(Short|Tall|Grande|Venti)(?:\s|$)/)?.[1];
+                // If there is an explicit size, use it for all records with that preparation; otherwise, assign sizes based on the source order.
+                records.forEach((record, index) => {
+                    sizeByRecord.set(
+                        record,
+                        explicitSize || (records.length === 1 ? "all" : sourceSizeOrder[index] || "unmapped") // If there is only one record with this preparation, treat it as "all" sizes; otherwise, assign sizes based on the source order or mark it as "unmapped" if there are more records than known sizes.
+                    );
+                });
+            });
+
+            // Return the first record that matches the requested size, or null if none match.
+            return matchingRecords.find((record) => {
+                const recordSize = sizeByRecord.get(record);
+                return recordSize === "all" || recordSize === requestedSize;
+            }) || null;
+        };
+
+        // Format nutrition values with units, or return "Not listed" if the value is not a finite number.
+        const formatNutritionValue = (value, unit = "") => {
+            if (typeof value !== "number" || !Number.isFinite(value)) {
+                return "Not listed";
+            }
+
+            return unit ? `${value} ${unit}` : String(value);
+        };
+
+        // Update the details window with the selected beverage's preparation and nutrition information.
+        const updateBeverageDetails = (name) => {
+            const displaySize = sizeTrigger.textContent.replace("Size: ", "");
+            const sourceSize = displayToSourceSize[displaySize];
+            const record = findBeverageRecord(name, sourceSize);
+            const nutrition = record?.nutrition;
+
+            // Update the preparation and nutrition values in the details window, using "Not listed" if the information is not available.
+            preparationValue.textContent = record?.preparation || "Not listed for this size";
+            caloriesValue.textContent = formatNutritionValue(nutrition?.calories);
+            nutritionValues[0].textContent = formatNutritionValue(nutrition?.fatGrams?.total, "g");
+            nutritionValues[1].textContent = formatNutritionValue(
+                nutrition?.totalCarbohydratesGrams,
+                "g"
+            );
+            // NOTE: The sugars value is not always present in the source data, so we use optional chaining to avoid errors.
+            nutritionValues[2].textContent = formatNutritionValue(nutrition?.sugarsGrams, "g");
+            nutritionValues[3].textContent = formatNutritionValue(nutrition?.proteinGrams, "g");
+            nutritionValues[4].textContent = formatNutritionValue(nutrition?.caffeineMg, "mg");
+        };
 
         // Keep the size options and trigger's accessible state in sync.
         const setSizeOptionsOpen = (isOpen) => {
@@ -132,6 +217,7 @@ if (menuContent && menuItems) {
                 sizeOptions.querySelectorAll(".menu-size-option").forEach((sizeOption) => {
                     sizeOption.setAttribute("aria-pressed", String(sizeOption === option));
                 });
+                updateBeverageDetails(detailsTitle.textContent);
                 setSizeOptionsOpen(false); // Close the size options after selection.
                 sizeTrigger.focus();
             });
@@ -140,12 +226,42 @@ if (menuContent && menuItems) {
         // Let the close button use the same restore behavior as Escape.
         closeWindowButton.addEventListener("click", startRestore);
 
-        // Selecting a placeholder fades the menu area and disables its controls.
+        // Replace the beverage details with a brief animated mock-order confirmation.
+        orderButton.addEventListener("click", () => {
+            if (detailsWindow.classList.contains("is-ordered")) {
+                return;
+            }
+
+            setSizeOptionsOpen(false);
+            orderItems.inert = true;
+            orderFooter.inert = true;
+            orderEvent.hidden = false;
+            detailsWindow.classList.add("is-ordered");
+            closeWindowButton.focus();
+
+            const orderText = orderEvent.getAttribute("aria-label");
+            const orderLength = Array.from(orderText).length;
+            characterIndex = 0;
+            animateText(
+                orderEvent,
+                orderText,
+                "menu-order-confirmation-character",
+                500 / Math.max(1, orderLength - 1) // ms per character
+            );
+        });
+
+        // Selecting a menu item fades the menu area and disables its controls.
         menuContent.addEventListener("click", (event) => {
             const selectedItem = event.target.closest(".menu-item");
             if (selectedItem && !menuMain.classList.contains("is-restoring")) {
                 selectedMenuItem = selectedItem; // Save the selected item to restore focus later.
-                detailsTitle.textContent = selectedItem.getAttribute("aria-label");
+                const selectedBeverageName = selectedItem.getAttribute("aria-label");
+                detailsTitle.textContent = selectedBeverageName;
+                detailsWindow.classList.remove("is-ordered");
+                orderItems.inert = false;
+                orderFooter.inert = false;
+                orderEvent.hidden = true;
+                orderEvent.replaceChildren();
                 sizeTrigger.textContent = "Size: Medium";
                 sizeOptions.querySelectorAll(".menu-size-option").forEach((option) => {
                     option.setAttribute(
@@ -153,6 +269,7 @@ if (menuContent && menuItems) {
                         String(option.textContent === "Size: Medium")
                     );
                 });
+                updateBeverageDetails(selectedBeverageName);
                 setSizeOptionsOpen(false);
                 menuMain.classList.add("is-dimmed");
                 menuContent.inert = true;
@@ -165,7 +282,7 @@ if (menuContent && menuItems) {
     }
 
     // Load unique beverage names, preserving their order in the source data.
-    const loadBeverageNames = async () => {
+    const loadBeverageData = async () => {
         const response = await fetch("functions/data/starbucks.json"); // NOTE: This does not work when you run index.html as a file in the browser; create a localhost server or deploy to a web server.
         if (!response.ok) {
             throw new Error(`Beverage data request failed with status ${response.status}.`);
@@ -183,15 +300,23 @@ if (menuContent && menuItems) {
                 throw new Error("Beverage data contains a record without a valid name.");
             }
 
+            if (typeof beverage.preparation !== "string") {
+                throw new Error(`Beverage "${beverage.name}" has an invalid preparation value.`);
+            }
+
             return beverage.name.trim();
         });
 
-        return [...new Set(names)];
+        return {
+            beverages: beverageData.beverages,
+            names: [...new Set(names)]
+        };
     };
 
     // Populate and animate all drink names after the dataset is ready.
-    loadBeverageNames()
-        .then((beverageNames) => {
+    loadBeverageData()
+        .then(({ beverages, names: beverageNames }) => {
+            beverageRecords = beverages;
             const characterCount = Array.from(searchPrompt?.textContent || "").length
                 + beverageNames.reduce((total, name) => total + Array.from(name).length, 0);
             const characterStagger = characterCount > 1 ? 450 / (characterCount - 1) : 0; // ms per character

@@ -1,3 +1,5 @@
+import { groupDrinkRecords, searchDrinkName } from "./functions/search-browser.mjs";
+
 // All the constants are used to reference the menu elements in the DOM.
 const menuContent = document.querySelector(".menu-content");
 const menuMain = document.querySelector(".menu-main");
@@ -18,9 +20,10 @@ const nutritionValues = detailsWindow
     ? Array.from(detailsWindow.querySelectorAll(".menu-nutrition-item strong"))
     : [];
 const menuItems = menuContent?.querySelector(".menu-items");
+const searchInput = menuContent?.querySelector(".menu-search-input");
 
 // Build animated character spans while retaining the complete accessible label.
-if (menuContent && menuItems) {
+if (menuContent && menuItems && searchInput) {
     let characterIndex = 0;
     let beverageRecords = [];
     // Translate the popup's generic size labels to the source data's serving sizes.
@@ -317,10 +320,23 @@ if (menuContent && menuItems) {
     loadBeverageData()
         .then(({ beverages, names: beverageNames }) => {
             beverageRecords = beverages;
+            const searchableDrinkGroups = groupDrinkRecords(beverages);
+            const drinksByName = new Map(
+                searchableDrinkGroups.map((drinkGroup) => [drinkGroup.name, drinkGroup])
+            );
+            // Keep the existing source order while using grouped records for searching.
+            const orderedDrinkGroups = beverageNames.map((name) => {
+                const drinkGroup = drinksByName.get(name);
+                if (!drinkGroup) {
+                    throw new Error(`Unable to find grouped data for "${name}".`);
+                }
+
+                return drinkGroup;
+            });
             const characterCount = Array.from(searchPrompt?.textContent || "").length
                 + beverageNames.reduce((total, name) => total + Array.from(name).length, 0);
             const characterStagger = characterCount > 1 ? 450 / (characterCount - 1) : 0; // ms per character
-            const beverageButtons = beverageNames.map((name) => {
+            const beverageButtons = orderedDrinkGroups.map(({ name }) => {
                 const button = document.createElement("button");
                 const label = document.createElement("span");
                 button.className = "menu-item";
@@ -331,9 +347,41 @@ if (menuContent && menuItems) {
                 button.append(label);
                 return button;
             });
+            const noResultsMessage = document.createElement("p");
+            noResultsMessage.className = "menu-list-status";
+            noResultsMessage.setAttribute("role", "status");
+            noResultsMessage.textContent = "No drinks match your search.";
+            noResultsMessage.hidden = true;
 
-            menuItems.replaceChildren(...beverageButtons); // Replace the loading message with the actual menu items.
+            menuItems.replaceChildren(...beverageButtons, noResultsMessage);
             menuItems.setAttribute("aria-busy", "false"); // Mark the menu items as ready for interaction.
+
+            // Filter the existing buttons without changing their order or accessible names.
+            const updateVisibleDrinks = () => {
+                const searchText = searchInput.value.trim();
+                const query = searchText.toLocaleLowerCase();
+                // Prefer the binary-search result for an exact name; use partial matching otherwise.
+                const exactMatchIndex = searchText
+                    ? searchDrinkName(searchableDrinkGroups, searchText)
+                    : -1;
+                const matchingNames = exactMatchIndex >= 0
+                    ? new Set([searchableDrinkGroups[exactMatchIndex].name])
+                    : new Set(
+                        orderedDrinkGroups
+                            .filter((drinkGroup) =>
+                                drinkGroup.name.toLocaleLowerCase().includes(query)
+                            )
+                            .map((drinkGroup) => drinkGroup.name)
+                    );
+
+                beverageButtons.forEach((button) => {
+                    button.hidden = !matchingNames.has(button.getAttribute("aria-label"));
+                });
+                noResultsMessage.hidden = matchingNames.size > 0;
+            };
+
+            searchInput.addEventListener("input", updateVisibleDrinks);
+            updateVisibleDrinks();
 
             // Animate the search prompt text first, then animate each menu item label in order.
             if (searchPrompt) {

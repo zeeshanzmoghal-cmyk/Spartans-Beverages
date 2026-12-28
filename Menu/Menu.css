@@ -511,6 +511,11 @@
     text-align: center;
 }
 
+.menu-list-status[hidden],
+.menu-item[hidden] {
+    display: none;
+}
+
 .menu-item {
     /* Each row takes one fifth of the panel and uses only a separator line. */
     flex: 0 0 20%;

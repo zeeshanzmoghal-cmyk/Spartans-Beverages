@@ -233,6 +233,35 @@ test("menu search field shows its prompt and uses the specified highlight color"
     await expect(page.locator(".menu-search-icon")).toHaveCSS("color", "rgb(228, 174, 160)");
     await expect(prompt).toHaveCSS("opacity", "0");
 
+    const allMenuNames = await page.locator(".menu-item").evaluateAll((items) =>
+        items.map((item) => item.getAttribute("aria-label"))
+    );
+    const visibleMenuItems = page.locator(".menu-item:not([hidden])");
+    const noResultsMessage = page.locator(".menu-list-status");
+
+    await search.fill("LATTE");
+    const visibleNames = await visibleMenuItems.evaluateAll((items) =>
+        items.map((item) => item.getAttribute("aria-label"))
+    );
+    expect(visibleNames.length).toBeGreaterThan(0);
+    expect(visibleNames.every((name) => name.toLocaleLowerCase().includes("latte"))).toBe(true);
+    expect(visibleNames).toEqual(
+        allMenuNames.filter((name) => name.toLocaleLowerCase().includes("latte"))
+    );
+    await expect(noResultsMessage).toBeHidden();
+
+    await search.fill("Caffè Latte");
+    await expect(visibleMenuItems).toHaveCount(1);
+    await expect(visibleMenuItems).toHaveAccessibleName("Caffè Latte");
+
+    await search.fill("no matching drink");
+    await expect(visibleMenuItems).toHaveCount(0);
+    await expect(noResultsMessage).toBeVisible();
+
+    await search.fill("");
+    await expect(visibleMenuItems).toHaveCount(allMenuNames.length);
+    await expect(noResultsMessage).toBeHidden();
+
     await search.fill("Latte");
     await search.blur();
     await expect(prompt).toHaveCSS("opacity", "0");
@@ -491,6 +520,32 @@ test("menu prompt and drink names fade in sequentially within 750ms and respect 
 });
 
 // Check that the contact page's location dropdown works with hover and keyboard focus.
+test("browser search module groups Starbucks records and finds exact drink names", async ({ page }) => {
+    await page.goto("/Menu/Menu.html");
+
+    const result = await page.evaluate(async () => {
+        const { groupDrinkRecords, searchDrinkName } = await import(
+            "./functions/search-browser.mjs"
+        );
+        const response = await fetch("./functions/data/starbucks.json");
+        const beverageData = await response.json();
+        const groups = groupDrinkRecords(beverageData.beverages);
+        const latteIndex = searchDrinkName(groups, "Caffè Latte");
+
+        return {
+            groupCount: groups.length,
+            latteIndex,
+            latteVersions: groups[latteIndex]?.versions.length ?? 0,
+            missingIndex: searchDrinkName(groups, "Not a drink")
+        };
+    });
+
+    expect(result.groupCount).toBe(33);
+    expect(result.latteIndex).toBeGreaterThanOrEqual(0);
+    expect(result.latteVersions).toBeGreaterThan(1);
+    expect(result.missingIndex).toBe(-1);
+});
+
 test("Contact dropdown opens on hover and closes when the pointer leaves", async ({ page }) => {
     await page.goto("/Contact/contact.html");
 
